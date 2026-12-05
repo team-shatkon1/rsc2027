@@ -11,14 +11,20 @@ const OrganizingCommittee = () => {
         >
             <CommitteeSectionHeader badge="Execution Team" title="Organizing Committee" />
             <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
-                {COMMITTEES.organizing.map((person) => (
-                    <CommitteeCard
-                        key={person.id}
-                        name={person.name}
-                        post={person.post}
-                        info={person.info}
-                    />
-                ))}
+                {COMMITTEES.organizing.map((person, index) => {
+                    const isLoneLastLg =
+                        index === COMMITTEES.organizing.length - 1 &&
+                        COMMITTEES.organizing.length % 3 === 1;
+                    return (
+                        <div key={person.id} className={isLoneLastLg ? "lg:col-start-2 h-full" : "h-full"}>
+                            <CommitteeCard
+                                name={person.name}
+                                post={person.post}
+                                info={person.info}
+                            />
+                        </div>
+                    );
+                })}
             </div>
         </section>
     );
