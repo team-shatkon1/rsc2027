@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { HashLink } from 'react-router-hash-link';
 
@@ -9,17 +9,28 @@ const Navbar = () => {
 
 	useEffect(() => {
 		window.scrollTo(0, 0);
+		setIsMenuOpen(false);
 
 		const handleScroll = () => {
 			setIsScrolled(window.scrollY > window.innerHeight);
 		};
 
-		window.addEventListener("scroll", handleScroll);
+		window.addEventListener("scroll", handleScroll, { passive: true });
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, [pathname]);
 
+	const navLinkClass = (active) =>
+		`text-sm transition-colors duration-150 font-semibold ${
+			active ? "text-blue-700" : "text-gray-800 hover:text-blue-600"
+		}`;
+
+	const mobileLinkClass = (active) =>
+		`text-base font-semibold transition-colors duration-150 ${
+			active ? "text-blue-700" : "text-gray-800 hover:text-blue-600"
+		}`;
+
 	return (
-		<nav className={`z-50 fixed w-full backdrop-blur-md shadow-sm h-[4.2rem] flex items-center justify-center transition-colors duration-200 ${isScrolled ? "bg-white/80 text-black border-b border-gray-200/60" : "bg-white/90 text-black"}`}>
+		<nav className={`z-50 fixed w-full backdrop-blur-md shadow-sm h-[4.2rem] flex items-center justify-center transition-colors duration-200 ${isScrolled ? "bg-white/85 text-black border-b border-gray-200/60" : "bg-white/95 text-black"}`}>
 			<div className="flex-1 flex items-center justify-between w-full mx-auto px-4 sm:px-8 lg:px-6">
 				{/* Left Section - WCE Logo */}
 				<Link to="/" className="flex-shrink-0 flex items-center gap-2.5">
@@ -35,52 +46,52 @@ const Navbar = () => {
 					<Link
 						to="/"
 						onClick={() => window.scrollTo(0, 0)}
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(pathname === "/")}
 					>
 						Home
 					</Link>
 					<HashLink
 						smooth
 						to="/#about"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(false)}
 					>
 						About
 					</HashLink>
 					<HashLink
 						smooth
 						to="/#programme"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(false)}
 					>
 						Programme
 					</HashLink>
 					<HashLink
 						smooth
 						to="/#organizers"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(false)}
 					>
 						Committee
 					</HashLink>
 					<Link
 						to="/posterpresentation"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(pathname === "/posterpresentation")}
 					>
 						Poster (PG)
 					</Link>
 					<Link
 						to="/ips"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(pathname === "/ips")}
 					>
 						IPS (UG)
 					</Link>
 					<Link
 						to="/phd-workshop"
-						className="text-sm text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full transition-colors duration-200 font-bold border border-indigo-200"
+						className={navLinkClass(pathname === "/phd-workshop" || pathname === "/workshop" || pathname === "/researchpresentation")}
 					>
 						Ph.D. Workshop
 					</Link>
 					<Link
 						to="/contact"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className={navLinkClass(pathname === "/contact")}
 					>
 						Contact
 					</Link>
@@ -93,8 +104,9 @@ const Navbar = () => {
 					{/* Mobile Menu Button */}
 					<button
 						onClick={() => setIsMenuOpen(!isMenuOpen)}
-						className="lg:hidden p-2 text-gray-800 hover:text-blue-600 focus:outline-none"
+						className="lg:hidden p-2 text-gray-800 hover:text-blue-600 focus-visible:outline-blue-600 rounded-md transition-colors duration-150"
 						aria-label="Toggle menu"
+						aria-expanded={isMenuOpen}
 					>
 						<svg
 							xmlns="http://www.w3.org/2000/svg"
@@ -107,21 +119,21 @@ const Navbar = () => {
 								strokeLinecap="round"
 								strokeLinejoin="round"
 								strokeWidth="2"
-								d="M4 6h16M4 12h16M4 18h16"
+								d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}
 							/>
 						</svg>
 					</button>
 				</div>
 
 				{/* Mobile Menu Dropdown */}
-				<div className={`lg:hidden absolute z-50 top-16 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl flex flex-col p-6 space-y-4 border border-gray-200 transition-all duration-300 ${isMenuOpen ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-4'}`}>
+				<div className={`lg:hidden absolute z-50 top-16 left-4 right-4 bg-white/95 backdrop-blur-md rounded-2xl shadow-xl flex flex-col p-6 space-y-3.5 border border-gray-200 transition-all duration-200 ${isMenuOpen ? 'opacity-100 pointer-events-auto translate-y-0' : 'opacity-0 pointer-events-none -translate-y-2'}`}>
 					<Link
 						to="/"
 						onClick={() => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(pathname === "/")}
 					>
 						Home
 					</Link>
@@ -129,7 +141,7 @@ const Navbar = () => {
 						smooth
 						to="/#about"
 						onClick={() => setIsMenuOpen(false)}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(false)}
 					>
 						About
 					</HashLink>
@@ -137,7 +149,7 @@ const Navbar = () => {
 						smooth
 						to="/#programme"
 						onClick={() => setIsMenuOpen(false)}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(false)}
 					>
 						Programme Overview
 					</HashLink>
@@ -145,9 +157,9 @@ const Navbar = () => {
 						smooth
 						to="/#organizers"
 						onClick={() => setIsMenuOpen(false)}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(false)}
 					>
-						Organizing Committee
+						Committee
 					</HashLink>
 					<Link
 						to="/posterpresentation"
@@ -155,7 +167,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(pathname === "/posterpresentation")}
 					>
 						Poster Presentation (PG)
 					</Link>
@@ -165,7 +177,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(pathname === "/ips")}
 					>
 						Innovative Project Showcasing (UG)
 					</Link>
@@ -175,9 +187,9 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-indigo-700 font-bold bg-indigo-50 p-2.5 rounded-lg border border-indigo-100"
+						className={mobileLinkClass(pathname === "/phd-workshop")}
 					>
-						Ph.D. Research Workshop
+						Ph.D. Workshop
 					</Link>
 					<Link
 						to="/contact"
@@ -185,7 +197,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className={mobileLinkClass(pathname === "/contact")}
 					>
 						Contact Us
 					</Link>

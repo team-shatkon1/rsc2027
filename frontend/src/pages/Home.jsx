@@ -1,4 +1,3 @@
-import React from "react";
 import About from "../components/About";
 import Organizers from "../components/Organizers";
 import Header from "../components/Header";
@@ -10,7 +9,6 @@ import AdvisoryCommittee from "../components/AdvisoryCommittee.jsx";
 import ChairCoordinator from "../components/ChairCoordinator.jsx";
 import ImportantDates from "../components/ImportantDates.jsx";
 import ThreeDayProgramme from "../components/ThreeDayProgramme.jsx";
-import WorkshopHighlight from "../components/WorkshopHighlight.jsx";
 import RegistrationFees from "../components/RegistrationFees.jsx";
 import SubmissionGuidelines from "../components/SubmissionGuidelines.jsx";
 
@@ -22,6 +20,7 @@ const Home = () => {
 				autoPlay
 				loop
 				muted
+				playsInline
 				id='video-section'
 				className="-z-30 absolute top-0 left-0 w-full h-screen object-cover"
 			>
@@ -33,7 +32,6 @@ const Home = () => {
 			{/* Section Flow */}
 			<About />
 			<ThreeDayProgramme />
-			<WorkshopHighlight />
 			<FeaturedActivities />
 			<RegistrationFees />
 			<ImportantDates />

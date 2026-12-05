@@ -1,148 +1,198 @@
-import React from "react";
 import { Link } from "react-router-dom";
-import { FaChalkboardTeacher, FaUserGraduate, FaHandshake, FaLightbulb } from "react-icons/fa";
 import { DAY1_WORKSHOP_SESSIONS } from "../constants";
 
 const ThreeDayProgramme = () => {
     return (
         <section id="programme" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
-            <div className="text-center mb-12">
-                <span className="text-blue-700 font-bold tracking-wider uppercase text-xs bg-blue-100 px-3.5 py-1 rounded-full">
-                    Symposium Schedule • 18th, 19th & 20th March 2027
-                </span>
-                <h2 className="text-4xl sm:text-5xl leading-snug text-center text-black font-bold mt-3 mb-2 uppercase">
-                    Three-Day Programme at a Glance
+            <div className="text-center mb-10">
+                <h2 className="text-3xl sm:text-4xl lg:text-5xl leading-tight text-center text-gray-900 font-bold mb-3 uppercase">
+                    Three-Day Programme
                 </h2>
-                <p className="text-base sm:text-lg text-gray-700 max-w-3xl mx-auto">
-                    Days 1 &amp; 2 feature the hands-on Ph.D. Research Workshop—four structured problem-solving sessions followed by one-on-one expert mentoring—culminating on Day 3 with the Poster and Project Showcase.
+                <p className="text-sm sm:text-base text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    <strong>18, 19 &amp; 20 March 2027</strong> — Days 1 and 2 form the{" "}
+                    <strong>Ph.D. Research Workshop</strong>, and Day 3 hosts the{" "}
+                    <strong>Poster &amp; Project Showcase</strong>.
                 </p>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                {/* Day 1: Research Problem-Solving (Ph.D. Research Workshop) */}
-                <div className="bg-white/70 backdrop-blur-md rounded-2xl p-6 border border-gray-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300">
+            {/* Shared Workshop Introduction (Days 1 & 2) */}
+            <div className="mb-8 bg-white/70 backdrop-blur-md border border-gray-200/80 rounded-2xl px-6 py-5 max-w-5xl mx-auto">
+                <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
                     <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span className="px-3 py-1 bg-indigo-600 text-white text-xs font-bold uppercase rounded-full">
-                                Day 1 • 18 March
+                        <p className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-1 m-0">
+                            Day 1 &amp; Day 2 • Ph.D. Research Workshop
+                        </p>
+                        <h3 className="text-lg sm:text-xl font-bold text-gray-900 m-0">
+                            Beyond Lectures. Into Your Research.
+                        </h3>
+                    </div>
+                    <p className="text-sm text-gray-700 leading-relaxed md:max-w-2xl m-0">
+                        A hands-on workshop helping research scholars tackle real-world challenges, refine research problems, explore effective methodologies and validate their findings. Gain practical insights to overcome research bottlenecks and move forward with clarity.
+                    </p>
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
+                {/* Day 1 — Research Problem-Solving */}
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="0"
+                    className="rsc-card-interactive bg-white/75 backdrop-blur-md rounded-2xl p-6 border border-gray-200/90 shadow-sm flex flex-col justify-between"
+                >
+                    <div>
+                        <div className="flex items-baseline justify-between border-b border-gray-200 pb-3 mb-4">
+                            <span className="text-sm font-extrabold uppercase tracking-wider text-blue-700">
+                                Day 1
                             </span>
-                            <span className="text-xs font-semibold text-gray-500">Ph.D. Workshop Track</span>
+                            <span className="text-xs sm:text-sm font-semibold text-gray-600">
+                                18 March 2027
+                            </span>
                         </div>
-                        <div className="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
-                            <FaChalkboardTeacher size={20} />
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">
+
+                        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1 m-0">
+                            Ph.D. Research Workshop
+                        </p>
+                        <h3 className="text-xl font-bold text-gray-900 mb-4">
                             Research Problem-Solving
                         </h3>
-                        <p className="text-gray-700 text-sm leading-relaxed mb-4 text-justify">
-                            Four hands-on sessions helping research scholars tackle real-world challenges, define clear methodology (how you plan to proceed with your work), and validate findings with clarity.
-                        </p>
-                        <ul className="text-sm text-gray-700 space-y-2 mb-4">
+
+                        <ol className="space-y-3 text-sm text-gray-700 m-0 p-0">
                             {DAY1_WORKSHOP_SESSIONS.map((item) => (
-                                <li key={item.session} className="flex items-start">
-                                    <span className="text-indigo-600 mr-2 font-bold">•</span>
-                                    <span>
-                                        <strong>{item.session}:</strong> {item.title}
-                                    </span>
+                                <li
+                                    key={item.session}
+                                    className="p-3 rounded-xl bg-gray-50/90 border border-gray-200/70"
+                                >
+                                    <div className="text-xs font-bold uppercase tracking-wider text-blue-700 mb-0.5">
+                                        {item.session}
+                                    </div>
+                                    <div className="text-sm text-gray-800 leading-snug font-medium">
+                                        {item.title}
+                                    </div>
                                 </li>
                             ))}
-                        </ul>
-                    </div>
-                    <div className="pt-3 border-t border-gray-200">
-                        <Link
-                            to="/phd-workshop"
-                            className="block w-full text-center py-2 px-3 text-xs font-bold rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition-colors"
-                        >
-                            Explore Workshop Curriculum
-                        </Link>
+                        </ol>
                     </div>
                 </div>
 
-                {/* Day 2: One-on-One Expert Mentoring (Ph.D. Research Workshop) */}
-                <div className="bg-gradient-to-br from-indigo-50/90 via-white/80 to-purple-50/90 backdrop-blur-md rounded-2xl p-6 border-2 border-indigo-300 shadow-md flex flex-col justify-between hover:shadow-lg transition-all duration-300">
+                {/* Day 2 — One-on-One Expert Mentoring */}
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="70"
+                    className="rsc-card-interactive bg-white/75 backdrop-blur-md rounded-2xl p-6 border border-gray-200/90 shadow-sm flex flex-col justify-between"
+                >
                     <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span className="px-3 py-1 bg-indigo-700 text-white text-xs font-bold uppercase rounded-full">
-                                Day 2 • 19 March
+                        <div className="flex items-baseline justify-between border-b border-gray-200 pb-3 mb-4">
+                            <span className="text-sm font-extrabold uppercase tracking-wider text-blue-700">
+                                Day 2
                             </span>
-                            <span className="text-xs font-bold text-indigo-700 uppercase">Signature Feature</span>
+                            <span className="text-xs sm:text-sm font-semibold text-gray-600">
+                                19 March 2027
+                            </span>
                         </div>
-                        <div className="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center mb-4">
-                            <FaHandshake size={20} />
-                        </div>
+
+                        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1 m-0">
+                            Ph.D. Research Workshop
+                        </p>
                         <h3 className="text-xl font-bold text-gray-900 mb-1">
                             One-on-One Expert Mentoring
                         </h3>
-                        <p className="text-xs font-semibold text-indigo-600 mb-3 uppercase tracking-wide">
-                            Dedicated 30-Minute Consultation
+                        <p className="text-sm font-semibold text-blue-800 mb-3">
+                            Your Research. Your Challenge. Your Expert.
                         </p>
-                        <p className="text-gray-700 text-sm leading-relaxed mb-4 text-justify">
-                            Each participant receives a dedicated 30-minute individual session with an expert matched to their research domain. Bring your abstract and real research bottlenecks to receive personalized guidance on your methodology and actionable next steps.
+
+                        <p className="text-sm text-gray-700 leading-relaxed mb-4">
+                            Get a dedicated 30-minute, one-on-one session with an expert matched to your research domain.
                         </p>
-                        <div className="bg-indigo-50 p-3 rounded-xl border border-indigo-100 mb-4 text-xs text-indigo-900">
-                            <p className="font-bold mb-1 flex items-center gap-1.5">
-                                <FaLightbulb className="text-amber-500" /> Core Message:
-                            </p>
-                            <p className="italic">
-                                Not just learning about research. Getting guidance on your own research.
-                            </p>
-                        </div>
+
+                        <ul className="space-y-2.5 text-sm text-gray-700 mb-4 m-0 p-0">
+                            <li className="flex items-start gap-2">
+                                <span className="text-blue-600 font-bold">•</span>
+                                <span>
+                                    <strong className="text-gray-900">Discuss Your Research:</strong> Bring your abstract and real research bottlenecks.
+                                </span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-blue-600 font-bold">•</span>
+                                <span>
+                                    <strong className="text-gray-900">Get Personalized Guidance:</strong> Receive feedback tailored to your research problem.
+                                </span>
+                            </li>
+                            <li className="flex items-start gap-2">
+                                <span className="text-blue-600 font-bold">•</span>
+                                <span>
+                                    <strong className="text-gray-900">Find Your Next Steps:</strong> Explore solutions to methodological difficulties and unresolved questions.
+                                </span>
+                            </li>
+                        </ul>
+
+                        <p className="text-xs text-gray-600 leading-relaxed mb-3">
+                            Advance abstract submission enables domain-based expert matching and review.
+                        </p>
                     </div>
-                    <div className="pt-3 border-t border-indigo-200">
-                        <Link
-                            to="/phd-workshop"
-                            className="block w-full text-center py-2 px-3 text-xs font-bold rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 transition-colors"
-                        >
-                            Register for Ph.D. Workshop
-                        </Link>
+
+                    <div className="pt-3 border-t border-gray-200/80">
+                        <p className="text-sm font-semibold text-gray-900 italic m-0">
+                            Not just learning about research. Getting guidance on your own research.
+                        </p>
                     </div>
                 </div>
 
-                {/* Day 3: Poster & Project Showcase */}
-                <div className="bg-white/70 backdrop-blur-md rounded-2xl p-6 border border-gray-200/80 shadow-sm flex flex-col justify-between hover:shadow-md transition-all duration-300">
+                {/* Day 3 — Poster & Project Showcase */}
+                <div
+                    data-aos="fade-up"
+                    data-aos-delay="140"
+                    className="rsc-card-interactive bg-white/75 backdrop-blur-md rounded-2xl p-6 border border-gray-200/90 shadow-sm flex flex-col justify-between"
+                >
                     <div>
-                        <div className="flex items-center justify-between mb-4">
-                            <span className="px-3 py-1 bg-blue-600 text-white text-xs font-bold uppercase rounded-full">
-                                Day 3 • 20 March
+                        <div className="flex items-baseline justify-between border-b border-gray-200 pb-3 mb-4">
+                            <span className="text-sm font-extrabold uppercase tracking-wider text-blue-700">
+                                Day 3
                             </span>
-                            <span className="text-xs font-semibold text-gray-500">Showcase Track</span>
+                            <span className="text-xs sm:text-sm font-semibold text-gray-600">
+                                20 March 2027
+                            </span>
                         </div>
-                        <div className="w-11 h-11 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4">
-                            <FaUserGraduate size={20} />
-                        </div>
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">
+
+                        <p className="text-xs font-semibold uppercase tracking-wide text-gray-500 mb-1 m-0">
+                            Showcase Track
+                        </p>
+                        <h3 className="text-xl font-bold text-gray-900 mb-4">
                             Poster &amp; Project Showcase
                         </h3>
-                        <p className="text-gray-700 text-sm leading-relaxed mb-4 text-justify">
-                            Postgraduate students present research in a concise visual format, while undergraduate teams present innovative projects and prototypes, receiving constructive academic and industry feedback.
-                        </p>
-                        <ul className="text-sm text-gray-600 space-y-2 mb-4">
-                            <li className="flex items-start">
-                                <span className="text-blue-500 mr-2 font-bold">•</span>
-                                <span><strong>Poster Presentation:</strong> Showcase research work (PG students).</span>
-                            </li>
-                            <li className="flex items-start">
-                                <span className="text-blue-500 mr-2 font-bold">•</span>
-                                <span><strong>Innovative Project Showcasing:</strong> Present innovative projects (UG teams, max. 3 members).</span>
-                            </li>
-                            <li className="flex items-start">
-                                <span className="text-blue-500 mr-2 font-bold">•</span>
-                                <span>Results and prize distribution on 20th March 2027.</span>
-                            </li>
-                        </ul>
+
+                        <div className="space-y-4">
+                            <div className="p-4 rounded-xl bg-gray-50/90 border border-gray-200/70">
+                                <h4 className="text-base font-bold text-gray-900 mb-1">
+                                    Poster Presentation
+                                </h4>
+                                <p className="text-sm text-gray-700 leading-relaxed m-0">
+                                    Showcase research work by postgraduate (PG) students.
+                                </p>
+                            </div>
+
+                            <div className="p-4 rounded-xl bg-gray-50/90 border border-gray-200/70">
+                                <h4 className="text-base font-bold text-gray-900 mb-1">
+                                    Innovative Project Showcasing
+                                </h4>
+                                <p className="text-sm text-gray-700 leading-relaxed m-0">
+                                    Present innovative projects by undergraduate (UG) teams, with a maximum of three members.
+                                </p>
+                            </div>
+                        </div>
                     </div>
-                    <div className="pt-3 border-t border-gray-200 flex gap-2">
+
+                    <div className="pt-4 mt-4 border-t border-gray-200/80 flex gap-2.5">
                         <Link
                             to="/posterpresentation"
-                            className="flex-1 text-center py-2 px-3 text-xs font-bold rounded-lg bg-pink-50 text-pink-700 hover:bg-pink-100 transition-colors"
+                            className="rsc-btn flex-1 text-center py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl bg-gray-900 text-white hover:bg-gray-800"
                         >
-                            View Poster (PG)
+                            Poster (PG)
                         </Link>
                         <Link
                             to="/ips"
-                            className="flex-1 text-center py-2 px-3 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors"
+                            className="rsc-btn flex-1 text-center py-2.5 px-3 text-xs sm:text-sm font-bold rounded-xl bg-white text-gray-900 border border-gray-300 hover:bg-gray-50"
                         >
-                            View IPS (UG)
+                            IPS (UG)
                         </Link>
                     </div>
                 </div>
