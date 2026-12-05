@@ -1,4 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
 
 @tailwind base;
@@ -13,6 +14,7 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    /* font-family: 'Plus Jakarta Sans', sans-serif; */
 }
 
 html {
@@ -67,93 +69,6 @@ textarea {
     font-size: inherit;
     border: none;
     outline: none;
-}
-
-/* Purposeful, lightweight motion system */
-@keyframes heroFadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(12px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.hero-enter {
-    animation: heroFadeUp 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-enter-delay-1 {
-    animation-delay: 60ms;
-}
-
-.hero-enter-delay-2 {
-    animation-delay: 120ms;
-}
-
-.hero-enter-delay-3 {
-    animation-delay: 180ms;
-}
-
-.hero-enter-delay-4 {
-    animation-delay: 240ms;
-}
-
-.rsc-card-interactive {
-    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-        box-shadow 200ms ease,
-        border-color 200ms ease;
-}
-
-.rsc-card-interactive:hover {
-    transform: translateY(-2px);
-}
-
-.rsc-btn {
-    transition: transform 150ms cubic-bezier(0.22, 1, 0.36, 1),
-        background-color 150ms ease,
-        border-color 150ms ease,
-        box-shadow 150ms ease,
-        opacity 150ms ease;
-}
-
-.rsc-btn:active:not(:disabled) {
-    transform: translateY(1px);
-}
-
-.rsc-btn:focus-visible,
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid #2563eb;
-    outline-offset: 2px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .hero-enter,
-    .hero-enter-delay-1,
-    .hero-enter-delay-2,
-    .hero-enter-delay-3,
-    .hero-enter-delay-4 {
-        animation: none !important;
-        opacity: 1 !important;
-        transform: none !important;
-    }
-
-    .rsc-card-interactive,
-    .rsc-btn {
-        transition: none !important;
-    }
-
-    .rsc-card-interactive:hover,
-    .rsc-btn:active:not(:disabled) {
-        transform: none !important;
-    }
 }
 
 @keyframes hero-gradient-animation {
@@ -380,14 +295,9 @@ button:focus-visible {
     --y-4: 8%;
     --x-4: 87%;
     --c-4: hsla(183, 73%, 64%, 1);
+    ;
     background-color: hsla(223, 89%, 87%, 1);
     background-image: radial-gradient(circle at var(--x-0) var(--y-0), var(--c-0) var(--s-start-0), transparent var(--s-end-0)), radial-gradient(circle at var(--x-1) var(--y-1), var(--c-1) var(--s-start-1), transparent var(--s-end-1)), radial-gradient(circle at var(--x-2) var(--y-2), var(--c-2) var(--s-start-2), transparent var(--s-end-2)), radial-gradient(circle at var(--x-3) var(--y-3), var(--c-3) var(--s-start-3), transparent var(--s-end-3)), radial-gradient(circle at var(--x-4) var(--y-4), var(--c-4) var(--s-start-4), transparent var(--s-end-4));
     animation: hero-gradient-animation 10s linear infinite alternate;
     background-blend-mode: normal, normal, normal, normal, normal;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .gradient-container {
-        animation: none;
-    }
 }

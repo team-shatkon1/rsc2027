@@ -1,3 +1,4 @@
+import React from "react";
 import { COMMITTEES } from "../constants";
 import CommitteeCard, { CommitteeRoleHeading } from "./CommitteeCard";
 

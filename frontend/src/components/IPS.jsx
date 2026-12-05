@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import axios from "axios";
 import { Form, FloatingLabel } from "react-bootstrap";
 import Swal from "sweetalert2";
@@ -257,7 +257,7 @@ const IPS = () => {
                     });
                     return;
                 }
-            } catch {
+            } catch (err) {
                 console.log("Check-email skipped/offline");
             }
         }
@@ -361,9 +361,9 @@ const IPS = () => {
                                 Innovative Project Showcasing (IPS)
                             </h2>
                         </div>
-                        <p className='text-xs sm:text-sm font-semibold text-gray-600 text-center m-0'>
-                            For Undergraduate (UG) Students • Teams up to 3 Members • Day 3 (20 March 2027)
-                        </p>
+                        <span className='px-4 py-1 bg-blue-100 text-blue-800 font-bold rounded-full text-xs sm:text-sm border border-blue-200 text-center'>
+                            For Undergraduate (UG) Students • Teams up to 3 Members • Day 3 (20th March 2027)
+                        </span>
                         <p className='w-full max-w-3xl text-sm sm:text-base leading-relaxed text-center text-gray-700 m-0'>
                             The innovative project showcase is intended for undergraduate (UG) teams with a maximum of three members per team. Teams present a project, prototype, or technical solution along with a PowerPoint presentation (PPT) and a Research Summary document.
                         </p>

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import Home from "./pages/Home";
 import Footer from "./components/Footer";
@@ -13,17 +13,9 @@ import 'aos/dist/aos.css';
 
 const App = () => {
     useEffect(() => {
-        const prefersReducedMotion =
-            typeof window !== "undefined" &&
-            window.matchMedia &&
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
         AOS.init({
-            duration: 500,
-            easing: 'ease-out-cubic',
-            offset: 40,
+            duration: 800,
             once: true,
-            disable: prefersReducedMotion,
         });
     }, []);
 

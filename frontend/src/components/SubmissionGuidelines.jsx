@@ -4,11 +4,14 @@ import { SUBMISSION_REQUIREMENTS, SUBMISSION_TEMPLATES } from "../constants";
 
 const SubmissionGuidelines = () => {
     return (
-        <section id="guidelines" data-aos="fade-up" className="mx-auto px-6 pt-24 mt-6 w-full lg:w-[85%]">
+        <section id="guidelines" data-aos='fade-up' className="mx-auto px-6 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-10">
-                <h2 className="text-3xl sm:text-4xl lg:text-5xl leading-tight text-center text-gray-900 font-bold mb-3 uppercase">
+                <span className="text-blue-600 font-bold tracking-wider uppercase text-sm bg-blue-100 px-4 py-1 rounded-full">
+                    Rules &amp; Compliance
+                </span>
+                <h1 className="text-4xl sm:text-5xl leading-snug text-center text-black font-bold mt-3 mb-2 uppercase">
                     Submission Guidelines
-                </h2>
+                </h1>
                 <p className="text-gray-600 max-w-2xl mx-auto text-sm sm:text-base">
                     Please review the submission requirements and format rules before registering or uploading your documents.
                 </p>
@@ -18,25 +21,25 @@ const SubmissionGuidelines = () => {
                 {SUBMISSION_REQUIREMENTS.map((guideline, index) => (
                     <div
                         key={index}
-                        className="flex items-start bg-white/75 backdrop-blur-md rounded-2xl p-5 border border-gray-200/90 shadow-sm"
+                        className="flex items-start bg-white/70 backdrop-blur-md rounded-2xl p-5 border border-gray-200 shadow-sm hover:shadow-md transition-all"
                     >
-                        <div className="bg-blue-700 text-white p-3 rounded-xl flex-shrink-0 mt-0.5">
-                            <IoSend size={18} />
+                        <div className="bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-3 rounded-xl flex-shrink-0 mt-0.5 shadow">
+                            <IoSend size={20} />
                         </div>
                         <div className="ml-4 text-sm flex flex-col">
                             <span className="font-bold text-gray-900 text-base mb-1">{guideline.title}</span>
-                            <span className="text-gray-700 leading-relaxed text-justify sm:text-left">{guideline.content}</span>
+                            <span className="text-gray-700 leading-relaxed text-justify">{guideline.content}</span>
                         </div>
                     </div>
                 ))}
             </div>
 
             {/* Official Submission Templates Area */}
-            <div className="mx-auto max-w-5xl mt-8 bg-white/75 backdrop-blur-md rounded-2xl p-6 border border-gray-200/90 shadow-sm">
+            <div className="mx-auto max-w-5xl mt-8 bg-white/75 backdrop-blur-md rounded-2xl p-6 border border-gray-200 shadow-sm">
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
                     <div>
-                        <h3 className="text-xl font-bold text-gray-900 m-0">Official Submission Templates</h3>
-                        <p className="text-xs sm:text-sm text-gray-600 mt-1 mb-0">
+                        <h2 className="text-xl font-bold text-gray-900">Official Submission Templates</h2>
+                        <p className="text-xs sm:text-sm text-gray-600 m-0">
                             All submission templates and formats will be published here for Poster and Project Presentation participants.
                         </p>
                     </div>
@@ -55,7 +58,7 @@ const SubmissionGuidelines = () => {
                                 <a
                                     href={tpl.url}
                                     download
-                                    className="rsc-btn inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg"
+                                    className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
                                 >
                                     <FaDownload size={12} /> {tpl.label}
                                 </a>

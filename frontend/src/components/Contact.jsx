@@ -1,14 +1,18 @@
+import React from 'react';
 import { FaPhone, FaLocationDot, FaEnvelope, FaGlobe } from "react-icons/fa6";
 import { CONTACTS, SYMPOSIUM_INFO } from "../constants";
 
 const Contact = () => {
 	return (
-		<div data-aos="fade-up" id="contact" className="text-black mb-5 pt-28 lg:w-[85%] mx-auto pb-8 px-6 lg:px-4">
+		<div data-aos='fade-up' id="contact" className="text-black mb-5 pt-28 lg:w-[85%] mx-auto pb-8 px-6 lg:px-4">
 			<div>
-				<h2 className="text-3xl sm:text-4xl lg:text-5xl leading-tight text-center text-gray-900 font-bold mb-3 uppercase">
+				<span className="text-blue-700 font-bold tracking-wider uppercase text-xs bg-blue-100 px-3.5 py-1 rounded-full block w-fit mx-auto mb-2">
+					Get In Touch
+				</span>
+				<h2 className="text-4xl sm:text-5xl leading-snug text-center text-black font-bold mb-2 uppercase">
 					Contact Us
 				</h2>
-				<p className="text-center text-gray-600 max-w-xl mx-auto mb-8 text-sm sm:text-base">
+				<p className="text-center text-gray-600 max-w-xl mx-auto mb-8">
 					For queries regarding registration, abstract submission, or event guidelines, please reach out to our team.
 				</p>
 
@@ -32,7 +36,7 @@ const Contact = () => {
 
 					{/* Contact Details & Organizers */}
 					<div className='flex-1 flex flex-col justify-between'>
-						<div className="bg-white/75 backdrop-blur-md p-6 rounded-2xl border border-gray-200/90 shadow-sm space-y-4">
+						<div className="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-sm space-y-4">
 							<div className="flex items-center gap-4 pb-3 border-b border-gray-100">
 								<img src="/wcelogo.png" alt="WCE Logo" className="h-10 w-auto object-contain" />
 								<div className="h-6 w-px bg-gray-300"></div>
@@ -63,9 +67,9 @@ const Contact = () => {
 							</div>
 						</div>
 
-						<div className="bg-white/75 backdrop-blur-md p-6 rounded-2xl border border-gray-200/90 shadow-sm mt-4">
+						<div className="bg-white/70 backdrop-blur-md p-6 rounded-2xl border border-gray-200/80 shadow-sm mt-4">
 							<h4 className="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
-								Event Coordinators &amp; Contact
+								Event Coordinators & Contact
 							</h4>
 							<div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
 								{CONTACTS.map((c, i) => (

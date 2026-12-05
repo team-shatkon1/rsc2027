@@ -1,3 +1,4 @@
+import React from "react";
 import { COMMITTEES } from "../constants";
 import CommitteeCard, { CommitteeSectionHeader } from "./CommitteeCard";
 
@@ -8,7 +9,7 @@ const Organizers = () => {
             className="flex flex-col items-center justify-center pt-24 mt-6 px-6 mx-auto container w-full lg:w-[85%]"
             id="organizers"
         >
-            <CommitteeSectionHeader title="Conveners" />
+            <CommitteeSectionHeader badge="Symposium Leadership" title="Conveners" />
             <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
                 {COMMITTEES.conveners.map((person) => (
                     <CommitteeCard
