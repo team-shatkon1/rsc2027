@@ -1,8 +1,7 @@
-import React from "react";
+import React, { useState } from "react";
 import About from "../components/About";
 import Organizers from "../components/Organizers";
 import Header from "../components/Header";
-import FeaturedActivities from "../components/FeaturedActivities.jsx";
 import Contact from "../components/Contact.jsx";
 import Patrons from "../components/Patrons.jsx";
 import OrganizingCommittee from "../components/OrganizingCommittee.jsx";
@@ -15,6 +14,20 @@ import RegistrationFees from "../components/RegistrationFees.jsx";
 import SubmissionGuidelines from "../components/SubmissionGuidelines.jsx";
 
 const Home = () => {
+	const [showMentoring, setShowMentoring] = useState(false);
+
+	const handleToggleMentoring = () => {
+		setShowMentoring((prev) => {
+			const next = !prev;
+			if (next) {
+				setTimeout(() => {
+					document.getElementById("workshop-highlight")?.scrollIntoView({ behavior: "smooth", block: "start" });
+				}, 50);
+			}
+			return next;
+		});
+	};
+
 	return (
 		<div className="font-jakarta min-h-screen w-full py-5">
 			<Header />
@@ -32,9 +45,8 @@ const Home = () => {
 
 			{/* Section Flow */}
 			<About />
-			<ThreeDayProgramme />
-			<WorkshopHighlight />
-			<FeaturedActivities />
+			<ThreeDayProgramme showMentoring={showMentoring} onToggleMentoring={handleToggleMentoring} />
+			{showMentoring && <WorkshopHighlight />}
 			<RegistrationFees />
 			<ImportantDates />
 			<Patrons />

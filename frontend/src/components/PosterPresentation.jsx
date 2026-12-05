@@ -275,22 +275,21 @@ const PosterPresentation = () => {
                                 Poster Presentation
                             </h2>
                         </div>
-                        <span className='px-4 py-1 bg-blue-100 text-blue-800 font-bold rounded-full text-xs sm:text-sm border border-blue-200 text-center'>
+                        <span className='text-blue-800 font-bold text-xs sm:text-sm text-center'>
                             For Postgraduate (PG) Students • Day 3 (20th March 2027)
                         </span>
                         <p className='w-full max-w-3xl text-sm sm:text-base leading-relaxed text-center text-gray-700 m-0'>
                             The poster presentation is intended for postgraduate (PG) students to communicate research questions, methods, findings, or work in progress. Participants must submit both a PowerPoint presentation (PPT) and a Research Summary document.
                         </p>
 
-                        {/* Updated Registration Fee & Track Info (Replaced outdated Free-for-all bubbles) */}
-                        <div className="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm font-semibold">
-                            <span className="flex items-center gap-1.5 bg-emerald-100 px-3.5 py-1.5 rounded-lg text-emerald-900 border border-emerald-200">
-                                <FaCheckCircle className="text-emerald-600" /> WCE Students: FREE
+                        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-2 text-xs sm:text-sm font-semibold text-gray-700">
+                            <span className="flex items-center gap-1.5 text-emerald-800 font-bold">
+                                <FaCheckCircle className="text-emerald-600" /> FREE (FOR WCE STUDENTS)
                             </span>
-                            <span className="flex items-center gap-1.5 bg-blue-50 px-3.5 py-1.5 rounded-lg text-blue-900 border border-blue-200">
+                            <span className="text-blue-900">
                                 Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
                             </span>
-                            <span className="flex items-center gap-1.5 bg-slate-100 px-3.5 py-1.5 rounded-lg text-slate-800 border border-slate-200">
+                            <span className="flex items-center gap-1.5 text-slate-800">
                                 <FaCheckCircle className="text-blue-600" /> College ID Verification
                             </span>
                         </div>

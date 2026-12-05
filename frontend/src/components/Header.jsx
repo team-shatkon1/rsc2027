@@ -6,8 +6,8 @@ const Header = () => {
     return (
         <section id='hero' data-aos='fade-in' className="flex flex-col min-h-[90vh] justify-center items-center gap-6 h-auto w-full lg:w-[85%] mx-auto px-4 pb-8 pt-24 text-black">
             <div className="flex flex-col items-center text-center">
-                <span className="text-xs sm:text-sm font-extrabold tracking-widest uppercase bg-white/20 text-blue-200 border border-white/30 px-4 py-1.5 rounded-full mb-3 backdrop-blur-md">
-                    Walchand College of Engineering, Sangli • ACM Student Chapter
+                <span className="text-xs sm:text-sm font-extrabold tracking-widest uppercase text-blue-200 mb-3">
+                    Walchand College of Engineering, Sangli
                 </span>
                 <span
                     id="main_title"
@@ -35,7 +35,7 @@ const Header = () => {
                 {/* Direct Action Buttons */}
                 <div className="flex flex-wrap items-center justify-center gap-3 mt-6 z-10">
                     <a
-                        href="#activities"
+                        href="#registration-fees"
                         className="px-6 py-3 bg-gradient-to-r from-[#ffc4eb] to-[#c5eeff] text-gray-900 font-extrabold rounded-full text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-105 transition-all"
                     >
                         Register for Tracks →

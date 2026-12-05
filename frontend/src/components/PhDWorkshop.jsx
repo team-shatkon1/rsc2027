@@ -220,7 +220,7 @@ const PhDWorkshop = () => {
                             </h2>
                         </div>
 
-                        <div className="inline-flex items-center gap-2 bg-indigo-50 border border-indigo-200 px-4 py-1 rounded-full text-indigo-900 text-sm font-semibold">
+                        <div className="text-blue-800 text-sm font-semibold">
                             <span>Includes Dedicated 30-Minute 1-on-1 Expert Mentoring</span>
                         </div>
 
@@ -228,14 +228,14 @@ const PhDWorkshop = () => {
                             Designed for recent M.Tech graduates considering doctoral study, newly admitted scholars defining a research direction, and researchers navigating algorithmic uncertainty or experimental validation. Advance abstract submission enables domain-based mentor matching.
                         </p>
 
-                        <div className="flex flex-wrap items-center justify-center gap-3 mt-1">
-                            <span className="text-xs font-bold px-3 py-1 bg-green-100 text-green-800 rounded-full border border-green-200">
+                        <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-1 text-xs font-bold">
+                            <span className="text-green-800">
                                 Early Bird: ₹800/-
                             </span>
-                            <span className="text-xs font-bold px-3 py-1 bg-amber-100 text-amber-800 rounded-full border border-amber-200">
+                            <span className="text-amber-800">
                                 Late Registration: ₹1000/-
                             </span>
-                            <span className="text-xs font-bold px-3 py-1 bg-blue-100 text-blue-800 rounded-full border border-blue-200">
+                            <span className="text-blue-800">
                                 30-Min Mentoring Included
                             </span>
                         </div>
@@ -460,11 +460,11 @@ const PhDWorkshop = () => {
                                         className="w-36 h-36 object-contain rounded-lg border border-gray-200 shadow-sm"
                                     />
 
-                                    <div className="flex gap-2 mt-2">
-                                        <span className="text-xs font-bold px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full border border-indigo-100">
+                                    <div className="flex gap-4 mt-2 text-xs font-bold">
+                                        <span className="text-gray-800">
                                             Early Bird: ₹800/-
                                         </span>
-                                        <span className="text-xs font-bold px-3 py-1 bg-amber-50 text-amber-700 rounded-full border border-amber-100">
+                                        <span className="text-amber-700">
                                             Late: ₹1000/-
                                         </span>
                                     </div>

@@ -52,10 +52,10 @@ const WorkshopHighlight = () => {
     ];
 
     return (
-        <section id="workshop-highlight" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
+        <section id="workshop-highlight" className="mx-auto px-6 sm:px-4 pt-12 mt-4 w-full lg:w-[85%]">
             <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-blue-900/50 relative overflow-hidden">
                 <div className="relative z-10">
-                    <div className="inline-block bg-blue-500/20 border border-blue-400/30 px-3.5 py-1 rounded-full text-blue-200 text-xs font-semibold uppercase tracking-wider mb-4">
+                    <div className="text-blue-200 text-xs font-semibold uppercase tracking-wider mb-3">
                         Day 2 Signature Feature
                     </div>
 
@@ -93,7 +93,7 @@ const WorkshopHighlight = () => {
                                         <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center">
                                             {st.icon}
                                         </div>
-                                        <span className="text-xs font-bold text-blue-300 bg-blue-500/20 px-2.5 py-0.5 rounded-full">
+                                        <span className="text-xs font-bold text-blue-300">
                                             Step {st.num}
                                         </span>
                                     </div>

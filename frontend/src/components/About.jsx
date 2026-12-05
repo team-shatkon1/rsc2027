@@ -78,7 +78,7 @@ const About = () => {
 				<div className="w-full items-stretch rounded-lg flex flex-col-reverse lg:flex-row gap-2 lg:gap-7 ">
 					<div className="flex flex-col gap-2 w-full lg:w-1/2 h-full">
 						<div className="flex items-center gap-2">
-							<span className="text-xs font-bold text-blue-700 uppercase tracking-widest bg-blue-100 px-3 py-1 rounded-full">
+							<span className="text-xs font-bold text-blue-700 uppercase tracking-widest">
 								Slide {currentSlidePos + 1} of {topics.length}
 							</span>
 						</div>

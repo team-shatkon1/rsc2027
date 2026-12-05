@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaCheck } from "react-icons/fa";
-import { REGISTRATION_FEES, SYMPOSIUM_INFO } from "../constants";
+import { REGISTRATION_FEES } from "../constants";
 
 const RegistrationFees = () => {
     const { poster, ips, workshop } = REGISTRATION_FEES;
@@ -9,17 +9,14 @@ const RegistrationFees = () => {
     const plans = [
         {
             ...poster,
-            popular: false,
             isFreeForWCE: true,
         },
         {
             ...ips,
-            popular: false,
             isFreeForWCE: true,
         },
         {
             ...workshop,
-            popular: true,
             isFreeForWCE: false,
         },
     ];
@@ -27,9 +24,6 @@ const RegistrationFees = () => {
     return (
         <section id="registration-fees" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-12">
-                <span className="text-blue-700 font-bold tracking-wider uppercase text-xs bg-blue-100 px-3.5 py-1 rounded-full">
-                    Registration Tracks • Opens {SYMPOSIUM_INFO.registrationStartDisplay}
-                </span>
                 <h2 className="text-4xl sm:text-5xl leading-snug text-center text-black font-bold mt-3 mb-2 uppercase">
                     Registration Fees
                 </h2>
@@ -43,18 +37,8 @@ const RegistrationFees = () => {
                 {plans.map((plan) => (
                     <div
                         key={plan.id}
-                        className={`relative rounded-2xl p-6 backdrop-blur-md flex flex-col justify-between transition-all duration-300 ${
-                            plan.popular
-                                ? "bg-white/80 border-2 border-indigo-500 shadow-lg"
-                                : "bg-white/60 border border-gray-200 shadow-sm hover:shadow-md"
-                        }`}
+                        className="relative rounded-2xl p-6 backdrop-blur-md flex flex-col justify-between transition-all duration-300 bg-white/60 border border-gray-200 shadow-sm hover:shadow-md"
                     >
-                        {plan.popular && (
-                            <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-indigo-600 text-white text-[11px] font-bold uppercase tracking-wider py-1 px-3.5 rounded-full shadow whitespace-nowrap">
-                                Includes 1-on-1 Mentoring
-                            </div>
-                        )}
-
                         <div>
                             <h3 className="text-2xl font-bold text-gray-900 mb-1">{plan.title}</h3>
                             <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-4">
@@ -64,11 +48,8 @@ const RegistrationFees = () => {
                             {plan.isFreeForWCE ? (
                                 <div className="space-y-3 mb-6">
                                     <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-3 text-center">
-                                        <div className="text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                                            WCE Students Only
-                                        </div>
-                                        <div className="text-2xl font-extrabold text-emerald-800 mt-0.5">
-                                            {plan.wceFee}
+                                        <div className="text-lg sm:text-xl font-extrabold text-emerald-800">
+                                            FREE (FOR WCE STUDENTS)
                                         </div>
                                     </div>
                                     <div className="bg-gray-50/90 p-3.5 rounded-xl border border-gray-200 text-center">
@@ -85,7 +66,7 @@ const RegistrationFees = () => {
                                 </div>
                             ) : (
                                 <div className="bg-gray-50/90 p-4 rounded-xl border border-gray-200 mb-6 text-center">
-                                    <div className="text-[11px] font-bold uppercase tracking-wider text-indigo-700 mb-1">
+                                    <div className="text-[11px] font-bold uppercase tracking-wider text-gray-600 mb-1">
                                         Early Bird Registration
                                     </div>
                                     <div className="text-3xl font-extrabold text-gray-900">{plan.earlyBirdFee}</div>
@@ -107,11 +88,7 @@ const RegistrationFees = () => {
 
                         <Link
                             to={plan.link}
-                            className={`w-full py-2.5 px-4 rounded-xl text-center font-bold text-sm transition-all duration-200 ${
-                                plan.popular
-                                    ? "bg-indigo-600 text-white hover:bg-indigo-700 shadow"
-                                    : "bg-gradient-to-r from-[#90d8f7] to-[#fcb2e7] text-gray-900 hover:opacity-90"
-                            }`}
+                            className="w-full py-2.5 px-4 rounded-xl text-center font-bold text-sm transition-all duration-200 bg-gradient-to-r from-[#90d8f7] to-[#fcb2e7] text-gray-900 hover:opacity-90"
                         >
                             Register Now
                         </Link>

@@ -6,9 +6,6 @@ const SubmissionGuidelines = () => {
     return (
         <section id="guidelines" data-aos='fade-up' className="mx-auto px-6 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-10">
-                <span className="text-blue-600 font-bold tracking-wider uppercase text-sm bg-blue-100 px-4 py-1 rounded-full">
-                    Rules &amp; Compliance
-                </span>
                 <h1 className="text-4xl sm:text-5xl leading-snug text-center text-black font-bold mt-3 mb-2 uppercase">
                     Submission Guidelines
                 </h1>

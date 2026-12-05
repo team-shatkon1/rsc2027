@@ -74,7 +74,7 @@ const Navbar = () => {
 					</Link>
 					<Link
 						to="/phd-workshop"
-						className="text-sm text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1 rounded-full transition-colors duration-200 font-bold border border-indigo-200"
+						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Ph.D. Workshop
 					</Link>
@@ -175,7 +175,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-indigo-700 font-bold bg-indigo-50 p-2.5 rounded-lg border border-indigo-100"
+						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Ph.D. Research Workshop
 					</Link>

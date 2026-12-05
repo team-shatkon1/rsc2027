@@ -6,9 +6,6 @@ const Contact = () => {
 	return (
 		<div data-aos='fade-up' id="contact" className="text-black mb-5 pt-28 lg:w-[85%] mx-auto pb-8 px-6 lg:px-4">
 			<div>
-				<span className="text-blue-700 font-bold tracking-wider uppercase text-xs bg-blue-100 px-3.5 py-1 rounded-full block w-fit mx-auto mb-2">
-					Get In Touch
-				</span>
 				<h2 className="text-4xl sm:text-5xl leading-snug text-center text-black font-bold mb-2 uppercase">
 					Contact Us
 				</h2>

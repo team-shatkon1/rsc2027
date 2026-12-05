@@ -1,12 +1,7 @@
 import React from "react";
 
-export const CommitteeSectionHeader = ({ badge, title }) => (
+export const CommitteeSectionHeader = ({ title }) => (
     <div className="flex flex-col items-center text-center mb-10">
-        {badge && (
-            <span className="text-blue-600 font-bold tracking-wider uppercase text-xs sm:text-sm bg-blue-100 px-4 py-1 rounded-full mb-3">
-                {badge}
-            </span>
-        )}
         <h2 className="text-3xl sm:text-4xl lg:text-5xl leading-tight text-center text-gray-900 font-bold uppercase font-jakarta">
             {title}
         </h2>
@@ -14,9 +9,9 @@ export const CommitteeSectionHeader = ({ badge, title }) => (
 );
 
 export const CommitteeRoleHeading = ({ title }) => (
-    <h3 className="text-2xl sm:text-3xl leading-tight text-center text-gray-900 font-bold mb-4 uppercase tracking-wide font-jakarta">
+    <h2 className="text-3xl sm:text-4xl lg:text-5xl leading-tight text-center text-gray-900 font-bold mb-10 uppercase font-jakarta">
         {title}
-    </h3>
+    </h2>
 );
 
 const CommitteeCard = ({ name, post, info }) => {
