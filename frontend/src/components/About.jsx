@@ -24,7 +24,7 @@ const topics = [
 		id: 3,
 		title: "About RSC 2027",
 		description:
-			"The 9th Research Symposium on Computing (RSC 2027) is a three-day academic event organised by the Department of Computer Science and Engineering, in collaboration with the departments of Information Technology and Artificial Intelligence & Machine Learning, and WCE ACM Student Chapter at Walchand College of Engineering, Sangli. RSC 2027 combines two complementary activities: a showcase of research posters and innovative student projects (Day 1), followed by a focused Ph.D. Research Workshop (Days 2 & 3) featuring research problem-solving sessions and dedicated one-on-one expert mentoring. The event is designed to move beyond passive listening by giving participants opportunities to present work, examine research challenges, and identify practical next steps.",
+			"The 9th Research Symposium on Computing (RSC 2027), organised by the WCE ACM Student Chapter under ACM India in collaboration with the Departments of CSE, IT, and AI & ML at Walchand College of Engineering, Sangli, is scheduled for 18th, 19th & 20th March 2027. RSC 2027 opens with a focused Ph.D. Research Workshop across Days 1 & 2—combining four research problem-solving sessions on Day 1 with dedicated one-on-one expert mentoring on Day 2—followed by the Poster Presentation and Innovative Project Showcasing tracks on Day 3.",
 		imgSrc:
 			"https://media.licdn.com/dms/image/v2/C561BAQHfsvXdECzV3A/company-background_10000/company-background_10000/0/1644296023893/mesa_mesc_wce_sangli_cover?e=2147483647&v=beta&t=3B5BxwPhaWTX4LZd6MAoEaUY2O8w5hMP7y3FBkCclFc",
 		alt: "RSC 2027",

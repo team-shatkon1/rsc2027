@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { SYMPOSIUM_INFO } from "../constants";
 
 const Countdown = () => {
   const [days, setDays] = useState("00");
@@ -7,19 +8,24 @@ const Countdown = () => {
   const [seconds, setSeconds] = useState("00");
 
   useEffect(() => {
-    const targetDate = new Date(2027, 2, 11, 0, 0, 0, 0).getTime(); // March 11, 2027
+    const targetDate = new Date(SYMPOSIUM_INFO.countdownTargetISO).getTime();
     const pad = (n) => (n < 10 ? "0" : "") + n;
 
-    const interval = setInterval(() => {
+    const updateTimer = () => {
       const currentDate = new Date().getTime();
       const secondsLeft = Math.max(0, (targetDate - currentDate) / 1000);
 
-      setDays(pad(parseInt(secondsLeft / 86400)));
-      setHours(pad(parseInt((secondsLeft % 86400) / 3600)));
-      setMinutes(pad(parseInt((secondsLeft % 3600) / 60)));
-      setSeconds(pad(parseInt(secondsLeft % 60)));
+      setDays(pad(parseInt(secondsLeft / 86400, 10)));
+      setHours(pad(parseInt((secondsLeft % 86400) / 3600, 10)));
+      setMinutes(pad(parseInt((secondsLeft % 3600) / 60, 10)));
+      setSeconds(pad(parseInt(secondsLeft % 60, 10)));
 
-      if (secondsLeft === 0) {
+      return secondsLeft === 0;
+    };
+
+    updateTimer();
+    const interval = setInterval(() => {
+      if (updateTimer()) {
         clearInterval(interval);
       }
     }, 1000);

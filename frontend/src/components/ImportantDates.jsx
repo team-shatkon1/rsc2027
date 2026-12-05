@@ -1,14 +1,7 @@
 import { FaRegCalendarAlt } from "react-icons/fa";
+import { IMPORTANT_DATES } from "../constants";
 
 const ImportantDates = () => {
-    const dates = [
-        { title: "Registration Starts on", date: "1 February 2027" },
-        { title: "Last Date for Submission", date: "15 February 2027" },
-        { title: "Last Date for Registration", date: "28 February 2027" },
-        { title: "Symposium Date", date: "11 March 2027" },
-        { title: "Results and Prize Distribution", date: "11 March 2027" },
-    ];
-
     return (
         <div id="dates" className="mx-auto px-6 pt-24 mt-6 w-full lg:w-[85%]">
             <div data-aos='fade-up' className="text-center mb-10">
@@ -21,7 +14,7 @@ const ImportantDates = () => {
             </div>
 
             <div data-aos="zoom-out-up" className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 mx-auto max-w-5xl">
-                {dates.map((event, index) => (
+                {IMPORTANT_DATES.map((event, index) => (
                     <div
                         key={index}
                         className="flex items-center bg-white/70 backdrop-blur-md rounded-2xl p-4 border border-gray-200 shadow-sm hover:shadow-md transition-all"

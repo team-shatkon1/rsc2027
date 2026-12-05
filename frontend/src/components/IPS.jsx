@@ -4,7 +4,14 @@ import { Form, FloatingLabel } from "react-bootstrap";
 import Swal from "sweetalert2";
 import { InfinitySpin } from 'react-loader-spinner';
 import Background from './Background';
-import { FaIdCard, FaUsers, FaLaptopCode, FaCheckCircle, FaTrash, FaPlus } from 'react-icons/fa';
+import { FaIdCard, FaUsers, FaLaptopCode, FaCheckCircle, FaTrash, FaPlus, FaFilePowerpoint, FaFileWord, FaDownload } from 'react-icons/fa';
+import { REGISTRATION_FEES, SUBMISSION_TEMPLATES } from '../constants';
+
+const hasAllowedExt = (file, allowedExts) => {
+    if (!file || !file.name) return false;
+    const lower = file.name.toLowerCase();
+    return allowedExts.some((ext) => lower.endsWith(ext));
+};
 
 const IPS = () => {
     useEffect(() => {
@@ -35,6 +42,7 @@ const IPS = () => {
         projectDomain: "",
         projectDescription: "",
         document: null,
+        researchSummary: null,
         team: [
             { name: "", email: "", phone: "", college: "", branch: "", year: "" },
         ],
@@ -53,10 +61,13 @@ const IPS = () => {
         projectTitle: false,
         projectDomain: false,
         document: false,
+        researchSummary: false,
     });
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
+        const selectedFile = files ? files[0] : null;
+
         if (name === 'college') {
             setFormData({
                 ...formData,
@@ -70,11 +81,11 @@ const IPS = () => {
         } else {
             setFormData({
                 ...formData,
-                [name]: files ? files[0] : value,
+                [name]: files ? selectedFile : value,
             });
         }
 
-        validateField(name, files ? files[0] : value);
+        validateField(name, files ? selectedFile : value);
     };
 
     const handleTeamMemberChange = (index, field, value) => {
@@ -114,7 +125,7 @@ const IPS = () => {
                 isInvalid = !value || !/^\d{10}$/.test(value.replace(/\D/g, ''));
                 break;
             case 'customCollege':
-                isInvalid = formData.college === 'Other' && (!customCollege || customCollege.trim().length === 0);
+                isInvalid = formData.college === 'Other' && (!value || value.trim().length === 0);
                 break;
             case 'branch':
                 isInvalid = !value || value.trim().length === 0;
@@ -123,7 +134,7 @@ const IPS = () => {
                 isInvalid = !value || value === "";
                 break;
             case 'collegeIdCard':
-                isInvalid = !value;
+                isInvalid = !hasAllowedExt(value, ['.jpg', '.jpeg', '.png', '.pdf']);
                 break;
             case 'projectTitle':
                 isInvalid = !value || value.trim().length < 3;
@@ -132,7 +143,10 @@ const IPS = () => {
                 isInvalid = !value || value === "";
                 break;
             case 'document':
-                isInvalid = !value;
+                isInvalid = !hasAllowedExt(value, ['.ppt', '.pptx']);
+                break;
+            case 'researchSummary':
+                isInvalid = !hasAllowedExt(value, ['.doc', '.docx']);
                 break;
             default:
                 break;
@@ -157,22 +171,50 @@ const IPS = () => {
                 updatedErrors[field] = err;
             });
         } else if (step === 1) {
-            // Team members validation (if enabled)
             if (hasTeamMembers) {
+                if (formData.team.length > 2) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Team Size Limit Exceeded',
+                        text: 'Maximum permitted team size is 3 members (including the team leader).',
+                    });
+                    return true;
+                }
+
+                const seenEmails = new Set([formData.email.trim().toLowerCase()]);
+
                 for (let i = 0; i < formData.team.length; i++) {
                     const m = formData.team[i];
-                    if (!m.name || !m.email || !m.college) {
+                    if (!m.name?.trim() || !m.email?.trim() || !m.college?.trim() || !m.branch?.trim() || !m.year) {
                         Swal.fire({
                             icon: 'error',
                             title: 'Member Details Incomplete',
-                            text: `Please fill in all details for Team Member ${i + 2}, or remove them.`,
+                            text: `Please fill in all required details (name, email, college, branch, year) for Team Member ${i + 2}, or remove them.`,
                         });
                         return true;
                     }
+                    const emailLower = m.email.trim().toLowerCase();
+                    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(emailLower)) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Invalid Member Email',
+                            text: `Please enter a valid email address for Team Member ${i + 2}.`,
+                        });
+                        return true;
+                    }
+                    if (seenEmails.has(emailLower)) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Duplicate Email Address',
+                            text: `Team Member ${i + 2} uses an email already entered in this team. Each team member must have a unique email.`,
+                        });
+                        return true;
+                    }
+                    seenEmails.add(emailLower);
                 }
             }
         } else if (step === 2) {
-            const step2Fields = ['projectTitle', 'projectDomain', 'document'];
+            const step2Fields = ['projectTitle', 'projectDomain', 'document', 'researchSummary'];
             step2Fields.forEach((field) => {
                 const err = validateField(field, formData[field]);
                 if (err) hasError = true;
@@ -196,7 +238,7 @@ const IPS = () => {
                 Swal.fire({
                     icon: 'error',
                     title: 'Project Details Missing',
-                    text: 'Please enter project details and upload your project presentation document (PDF).',
+                    text: 'Please enter project details and upload both your PowerPoint Presentation (.ppt/.pptx) and Research Summary (.doc/.docx).',
                 });
             }
             return;
@@ -240,7 +282,7 @@ const IPS = () => {
             Swal.fire({
                 icon: 'error',
                 title: 'Validation Failed',
-                text: 'Please upload the project presentation document and complete all required fields.',
+                text: 'Please upload both your PowerPoint Presentation (.ppt/.pptx) and Research Summary (.doc/.docx) and complete all required fields.',
             });
             return;
         }
@@ -262,8 +304,13 @@ const IPS = () => {
         if (formData.document) {
             submissionData.append('document', formData.document);
         }
+        if (formData.researchSummary) {
+            submissionData.append('researchSummary', formData.researchSummary);
+        }
 
-        const activeTeam = hasTeamMembers ? formData.team.filter(m => m.name.trim() !== "") : [];
+        const activeTeam = hasTeamMembers
+            ? formData.team.filter(m => m.name.trim() !== "").slice(0, 2)
+            : [];
         submissionData.append('team', JSON.stringify(activeTeam));
 
         setIsSubmitting(true);
@@ -276,7 +323,7 @@ const IPS = () => {
             Swal.fire({
                 icon: 'success',
                 title: 'Registration Successful!',
-                text: 'Your UG team registration for Innovative Project Showcasing (IPS) has been submitted successfully with zero fees!',
+                text: 'Your UG team registration for Innovative Project Showcasing (IPS) has been submitted successfully.',
                 confirmButtonColor: '#2563eb',
             }).then(() => {
                 window.location.href = "/";
@@ -292,6 +339,9 @@ const IPS = () => {
         }
         setIsSubmitting(false);
     };
+
+    const isWCE = formData.college === "Walchand College of Engineering, Sangli";
+    const ipsFees = REGISTRATION_FEES.ips;
 
     return (
         <>
@@ -311,22 +361,26 @@ const IPS = () => {
                                 Innovative Project Showcasing (IPS)
                             </h2>
                         </div>
-                        <span className='px-4 py-1 bg-blue-100 text-blue-800 font-bold rounded-full text-sm border border-blue-200'>
-                            For Undergraduate (UG) Students • Teams up to 3 Members • FREE Registration
+                        <span className='px-4 py-1 bg-blue-100 text-blue-800 font-bold rounded-full text-xs sm:text-sm border border-blue-200 text-center'>
+                            For Undergraduate (UG) Students • Teams up to 3 Members • Day 3 (20th March 2027)
                         </span>
                         <p className='w-full max-w-3xl text-sm sm:text-base leading-relaxed text-center text-gray-700 m-0'>
-                            The innovative project showcase is intended for undergraduate (UG) teams with a maximum of three members per team. Teams can present a project, prototype, or technical solution and explain the problem it addresses, its architectural design, its implementation, and its potential real-world value.
+                            The innovative project showcase is intended for undergraduate (UG) teams with a maximum of three members per team. Teams present a project, prototype, or technical solution along with a PowerPoint presentation (PPT) and a Research Summary document.
                         </p>
 
-                        <div className="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm font-semibold text-gray-600">
-                            <span className="flex items-center gap-1 bg-emerald-50 px-3 py-1 rounded-lg text-emerald-800">
-                                <FaCheckCircle className="text-emerald-500" /> Free of Cost (₹0/-)
+                        {/* Updated Registration Fee & Track Info (Replaced outdated Free-for-all bubbles) */}
+                        <div className="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm font-semibold">
+                            <span className="flex items-center gap-1.5 bg-emerald-100 px-3.5 py-1.5 rounded-lg text-emerald-900 border border-emerald-200">
+                                <FaCheckCircle className="text-emerald-600" /> WCE Students: FREE
                             </span>
-                            <span className="flex items-center gap-1 bg-blue-50 px-3 py-1 rounded-lg text-blue-800">
-                                <FaUsers className="text-blue-500" /> Team Size: 1 to 3 Members
+                            <span className="flex items-center gap-1.5 bg-blue-50 px-3.5 py-1.5 rounded-lg text-blue-900 border border-blue-200">
+                                Other Institutes: Regular {ipsFees.regularFee} | Late {ipsFees.lateFee} ({ipsFees.feeBasis})
                             </span>
-                            <span className="flex items-center gap-1 bg-purple-50 px-3 py-1 rounded-lg text-purple-800">
-                                <FaLaptopCode className="text-purple-500" /> Working Prototype or Software Demo
+                            <span className="flex items-center gap-1.5 bg-purple-50 px-3.5 py-1.5 rounded-lg text-purple-800 border border-purple-200">
+                                <FaUsers className="text-purple-500" /> Max Team Size: 3 Members
+                            </span>
+                            <span className="flex items-center gap-1.5 bg-slate-100 px-3.5 py-1.5 rounded-lg text-slate-800 border border-slate-200">
+                                <FaLaptopCode className="text-slate-600" /> Prototype / Software Demo
                             </span>
                         </div>
                     </div>
@@ -364,7 +418,7 @@ const IPS = () => {
                                     Team Leader (Basic Verification)
                                 </h4>
                                 <p className="text-xs text-gray-600 text-center mb-4">
-                                    The team leader acts as primary contact. Student ID upload is mandatory for verification.
+                                    The team leader acts as primary contact and counts toward the 3-member maximum team size.
                                 </p>
 
                                 <FloatingLabel controlId="fullName" label="Leader Full Name *" className="mb-3">
@@ -487,7 +541,7 @@ const IPS = () => {
                                         Mandatory for student verification.
                                     </Form.Text>
                                     <Form.Control.Feedback type="invalid">
-                                        Please upload your college ID card.
+                                        Please upload a valid college ID card (.jpg, .jpeg, .png, or .pdf).
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </div>
@@ -498,7 +552,7 @@ const IPS = () => {
                                     Team Members (Optional)
                                 </h4>
                                 <p className="text-xs text-gray-600 text-center mb-4">
-                                    Max team size: 3 members. Solo participation is also permitted.
+                                    Maximum team size is 3 members (Team Leader + up to 2 additional members).
                                 </p>
 
                                 <div className="mb-4 bg-white/70 p-4 rounded-xl border border-gray-200">
@@ -507,18 +561,26 @@ const IPS = () => {
                                         id="hasTeamMembers"
                                         label="Our team includes additional members (up to 2 more)"
                                         checked={hasTeamMembers}
-                                        onChange={(e) => setHasTeamMembers(e.target.checked)}
+                                        onChange={(e) => {
+                                            setHasTeamMembers(e.target.checked);
+                                            if (e.target.checked && formData.team.length === 0) {
+                                                setFormData({
+                                                    ...formData,
+                                                    team: [{ name: "", email: "", phone: "", college: "", branch: "", year: "" }],
+                                                });
+                                            }
+                                        }}
                                         className="font-bold text-sm text-gray-800"
                                     />
                                 </div>
 
                                 {hasTeamMembers && (
-                                    <div className="space-y-4 max-h-[360px] overflow-y-auto pr-1">
+                                    <div className="space-y-4 max-h-[380px] overflow-y-auto pr-1">
                                         {formData.team.map((member, index) => (
                                             <div key={index} className="p-4 bg-white/80 rounded-xl border border-gray-200 shadow-sm relative">
                                                 <div className="flex justify-between items-center mb-3">
                                                     <span className="font-bold text-sm text-blue-900">
-                                                        Team Member {index + 2}
+                                                        Team Member {index + 2} (of max 3)
                                                     </span>
                                                     {formData.team.length > 1 && (
                                                         <button
@@ -560,7 +622,7 @@ const IPS = () => {
                                                     </FloatingLabel>
                                                 </div>
 
-                                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
                                                     <FloatingLabel controlId={`team-${index}-college`} label="College Name *">
                                                         <Form.Control
                                                             type="text"
@@ -577,6 +639,18 @@ const IPS = () => {
                                                             onChange={(e) => handleTeamMemberChange(index, 'branch', e.target.value)}
                                                         />
                                                     </FloatingLabel>
+                                                    <FloatingLabel controlId={`team-${index}-year`} label="Year *">
+                                                        <Form.Select
+                                                            value={member.year}
+                                                            onChange={(e) => handleTeamMemberChange(index, 'year', e.target.value)}
+                                                        >
+                                                            <option value="">Year</option>
+                                                            <option value="First Year (FY)">FY</option>
+                                                            <option value="Second Year (SY)">SY</option>
+                                                            <option value="Third Year (TY)">TY</option>
+                                                            <option value="Final Year (B.Tech)">B.Tech</option>
+                                                        </Form.Select>
+                                                    </FloatingLabel>
                                                 </div>
                                             </div>
                                         ))}
@@ -587,20 +661,20 @@ const IPS = () => {
                                                 onClick={addTeamMember}
                                                 className="w-full py-2.5 px-3 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-xl text-xs font-bold border border-blue-200 flex items-center justify-center gap-2 transition-all"
                                             >
-                                                <FaPlus size={10} /> Add Third Team Member
+                                                <FaPlus size={10} /> Add Third Team Member (Max 3 Total)
                                             </button>
                                         )}
                                     </div>
                                 )}
                             </div>
 
-                            {/* Slide 3: Project Information */}
+                            {/* Slide 3: Project Information & Dual File Submission */}
                             <div className="w-full sm:min-w-full flex-shrink-0 box-border px-6 sm:px-8">
                                 <h4 className="text-lg font-bold text-center text-gray-900 mb-1">
-                                    Project Information
+                                    Project Information &amp; Submission
                                 </h4>
                                 <p className="text-xs text-gray-600 text-center mb-4">
-                                    Enter prototype details. Zero registration charges apply.
+                                    Enter project details and upload both your PowerPoint Presentation (PPT) and Research Summary.
                                 </p>
 
                                 <FloatingLabel controlId="projectTitle" label="Project Title *" className="mb-3">
@@ -625,12 +699,12 @@ const IPS = () => {
                                         isInvalid={fieldErrors.projectDomain}
                                     >
                                         <option value="">Select Domain / Track</option>
-                                        <option value="AI / ML & Intelligent Systems">AI / ML & Intelligent Systems</option>
-                                        <option value="Web & Mobile Applications">Web & Mobile Applications</option>
-                                        <option value="IoT, Hardware & Robotics">IoT, Hardware & Robotics</option>
-                                        <option value="Cloud, DevOps & Distributed Computing">Cloud, DevOps & Distributed Computing</option>
-                                        <option value="Cyber Security & Blockchain">Cyber Security & Blockchain</option>
-                                        <option value="Healthcare, FinTech & Social Innovation">Healthcare, FinTech & Social Innovation</option>
+                                        <option value="AI / ML & Intelligent Systems">AI / ML &amp; Intelligent Systems</option>
+                                        <option value="Web & Mobile Applications">Web &amp; Mobile Applications</option>
+                                        <option value="IoT, Hardware & Robotics">IoT, Hardware &amp; Robotics</option>
+                                        <option value="Cloud, DevOps & Distributed Computing">Cloud, DevOps &amp; Distributed Computing</option>
+                                        <option value="Cyber Security & Blockchain">Cyber Security &amp; Blockchain</option>
+                                        <option value="Healthcare, FinTech & Social Innovation">Healthcare, FinTech &amp; Social Innovation</option>
                                         <option value="Open Category / Interdisciplinary">Open Category / Interdisciplinary</option>
                                     </Form.Select>
                                     <Form.Control.Feedback type="invalid">
@@ -649,35 +723,86 @@ const IPS = () => {
                                     />
                                 </FloatingLabel>
 
-                                {/* Project Presentation Document Upload */}
-                                <Form.Group controlId="document" className="mb-4 bg-white/70 p-3 rounded-xl border border-gray-200">
+                                {/* 1. PowerPoint Presentation Upload */}
+                                <Form.Group controlId="document" className="mb-3 bg-white/70 p-3 rounded-xl border border-gray-200">
                                     <Form.Label className="font-bold text-sm text-gray-900 flex items-center gap-2">
-                                        <FaLaptopCode className="text-blue-600" /> Upload Project Presentation / Synopsis (PDF) *
+                                        <FaFilePowerpoint className="text-orange-600" /> Upload PowerPoint Presentation (.ppt, .pptx) *
                                     </Form.Label>
                                     <Form.Control
                                         type="file"
                                         name="document"
-                                        accept=".pdf"
+                                        accept=".ppt,.pptx"
                                         onChange={handleChange}
                                         isInvalid={fieldErrors.document}
                                     />
                                     <Form.Text className="text-xs text-gray-500">
-                                        Upload your PPT-converted-to-PDF or synopsis report (Max 10MB).
+                                        Required: PowerPoint presentation in .ppt or .pptx format.
                                     </Form.Text>
                                     <Form.Control.Feedback type="invalid">
-                                        Please upload your project document.
+                                        Please upload a valid PowerPoint file (.ppt or .pptx).
                                     </Form.Control.Feedback>
                                 </Form.Group>
 
-                                {/* Zero Fees Notice */}
-                                <div className="p-3 bg-blue-50 rounded-xl border border-blue-200 text-center mb-2">
-                                    <span className="text-xs font-bold text-blue-900 uppercase tracking-wide">
-                                        Registration Fee: Free of Cost (₹0/-)
-                                    </span>
-                                    <p className="text-[11px] text-blue-700 m-0">
-                                        No payment or charges are applicable for Innovative Project Showcasing.
+                                {/* 2. Research Summary Upload */}
+                                <Form.Group controlId="researchSummary" className="mb-3 bg-white/70 p-3 rounded-xl border border-gray-200">
+                                    <Form.Label className="font-bold text-sm text-gray-900 flex items-center gap-2">
+                                        <FaFileWord className="text-blue-600" /> Upload Research Summary (.doc, .docx) *
+                                    </Form.Label>
+                                    <Form.Control
+                                        type="file"
+                                        name="researchSummary"
+                                        accept=".doc,.docx"
+                                        onChange={handleChange}
+                                        isInvalid={fieldErrors.researchSummary}
+                                    />
+                                    <Form.Text className="text-xs text-gray-500">
+                                        Required: Research summary document in .doc or .docx format.
+                                    </Form.Text>
+                                    <Form.Control.Feedback type="invalid">
+                                        Please upload a valid Research Summary document (.doc or .docx).
+                                    </Form.Control.Feedback>
+                                </Form.Group>
+
+                                {/* Template Status / Download Links */}
+                                {SUBMISSION_TEMPLATES.some((t) => t.available && t.url) ? (
+                                    <div className="flex flex-wrap gap-2 mb-3">
+                                        {SUBMISSION_TEMPLATES.filter((t) => t.available && t.url).map((tpl) => (
+                                            <a
+                                                key={tpl.id}
+                                                href={tpl.url}
+                                                download
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-50"
+                                            >
+                                                <FaDownload size={11} /> {tpl.label}
+                                            </a>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-[11px] text-gray-600 text-center mb-3">
+                                        Official PPT and Research Summary templates will be available in the Submission Guidelines section shortly.
                                     </p>
-                                </div>
+                                )}
+
+                                {/* Dynamic Fee Notice */}
+                                {isWCE ? (
+                                    <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center mb-2">
+                                        <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">
+                                            WCE Students: FREE Registration
+                                        </span>
+                                        <p className="text-[11px] text-emerald-700 m-0">
+                                            Free registration applies exclusively to Walchand College of Engineering students.
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className="p-3 bg-blue-50 rounded-xl border border-blue-200 text-center mb-2">
+                                        <span className="text-xs font-bold text-blue-900 uppercase tracking-wide">
+                                            Students from Other Institutes: Regular {ipsFees.regularFee} | Late {ipsFees.lateFee} ({ipsFees.feeBasis})
+                                        </span>
+                                        <p className="text-[11px] text-blue-700 m-0">
+                                            Applicable fee is per team for participants from non-WCE institutions.
+                                        </p>
+                                    </div>
+                                )}
                             </div>
                         </div>
 
@@ -708,7 +833,7 @@ const IPS = () => {
                                     type="submit"
                                     className="px-6 py-2.5 text-sm font-bold text-white rounded-xl bg-blue-600 hover:bg-blue-700 shadow-md transition-all"
                                 >
-                                    Submit Free Registration
+                                    Submit Registration
                                 </button>
                             )}
                         </div>

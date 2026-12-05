@@ -4,7 +4,14 @@ import { Form, FloatingLabel } from "react-bootstrap";
 import Swal from "sweetalert2";
 import { InfinitySpin } from 'react-loader-spinner';
 import Background from './Background';
-import { FaIdCard, FaFileUpload, FaUserGraduate, FaCheckCircle } from 'react-icons/fa';
+import { FaIdCard, FaCheckCircle, FaFilePowerpoint, FaFileWord, FaDownload } from 'react-icons/fa';
+import { REGISTRATION_FEES, SUBMISSION_TEMPLATES } from '../constants';
+
+const hasAllowedExt = (file, allowedExts) => {
+    if (!file || !file.name) return false;
+    const lower = file.name.toLowerCase();
+    return allowedExts.some((ext) => lower.endsWith(ext));
+};
 
 const PosterPresentation = () => {
     useEffect(() => {
@@ -36,6 +43,7 @@ const PosterPresentation = () => {
         abstractText: "",
         collegeIdCard: null,
         document: null,
+        researchSummary: null,
     });
 
     const [fieldErrors, setFieldErrors] = useState({
@@ -49,10 +57,13 @@ const PosterPresentation = () => {
         posterTitle: false,
         researchDomain: false,
         document: false,
+        researchSummary: false,
     });
 
     const handleChange = (e) => {
         const { name, value, files } = e.target;
+        const selectedFile = files ? files[0] : null;
+
         if (name === 'college') {
             setFormData({
                 ...formData,
@@ -66,11 +77,11 @@ const PosterPresentation = () => {
         } else {
             setFormData({
                 ...formData,
-                [name]: files ? files[0] : value,
+                [name]: files ? selectedFile : value,
             });
         }
 
-        validateField(name, files ? files[0] : value);
+        validateField(name, files ? selectedFile : value);
     };
 
     const validateField = (field, value) => {
@@ -87,7 +98,7 @@ const PosterPresentation = () => {
                 isInvalid = !value || !/^\d{10}$/.test(value.replace(/\D/g, ''));
                 break;
             case 'customCollege':
-                isInvalid = formData.college === 'Other' && (!customCollege || customCollege.trim().length === 0);
+                isInvalid = formData.college === 'Other' && (!value || value.trim().length === 0);
                 break;
             case 'course':
                 isInvalid = !value || value.trim().length === 0;
@@ -96,7 +107,7 @@ const PosterPresentation = () => {
                 isInvalid = !value || value === "";
                 break;
             case 'collegeIdCard':
-                isInvalid = !value;
+                isInvalid = !hasAllowedExt(value, ['.jpg', '.jpeg', '.png', '.pdf']);
                 break;
             case 'posterTitle':
                 isInvalid = !value || value.trim().length < 3;
@@ -105,7 +116,10 @@ const PosterPresentation = () => {
                 isInvalid = !value || value.trim().length === 0;
                 break;
             case 'document':
-                isInvalid = !value;
+                isInvalid = !hasAllowedExt(value, ['.ppt', '.pptx']);
+                break;
+            case 'researchSummary':
+                isInvalid = !hasAllowedExt(value, ['.doc', '.docx']);
                 break;
             default:
                 break;
@@ -120,7 +134,7 @@ const PosterPresentation = () => {
         if (formData.college === 'Other') step0Fields.push('customCollege');
         step0Fields.push('collegeIdCard');
 
-        const step1Fields = ['posterTitle', 'researchDomain', 'document'];
+        const step1Fields = ['posterTitle', 'researchDomain', 'document', 'researchSummary'];
 
         const fieldsToValidate = step === 0 ? step0Fields : step1Fields;
         let hasError = false;
@@ -186,7 +200,7 @@ const PosterPresentation = () => {
             Swal.fire({
                 icon: 'error',
                 title: 'Validation Failed',
-                text: 'Please upload the poster submission document and fill in all research details.',
+                text: 'Please upload both your PowerPoint Presentation (.ppt/.pptx) and Research Summary (.doc/.docx) and fill in all research details.',
             });
             return;
         }
@@ -209,6 +223,9 @@ const PosterPresentation = () => {
         if (formData.document) {
             submissionData.append('document', formData.document);
         }
+        if (formData.researchSummary) {
+            submissionData.append('researchSummary', formData.researchSummary);
+        }
 
         setIsSubmitting(true);
 
@@ -220,7 +237,7 @@ const PosterPresentation = () => {
             Swal.fire({
                 icon: 'success',
                 title: 'Registration Successful!',
-                text: 'Your registration for Poster Presentation (PG) has been submitted successfully with zero fees!',
+                text: 'Your registration for Poster Presentation (PG) has been submitted successfully.',
                 confirmButtonColor: '#2563eb',
             }).then(() => {
                 window.location.href = "/";
@@ -236,6 +253,9 @@ const PosterPresentation = () => {
         }
         setIsSubmitting(false);
     };
+
+    const isWCE = formData.college === "Walchand College of Engineering, Sangli";
+    const posterFees = REGISTRATION_FEES.poster;
 
     return (
         <>
@@ -255,22 +275,23 @@ const PosterPresentation = () => {
                                 Poster Presentation
                             </h2>
                         </div>
-                        <span className='px-4 py-1 bg-emerald-100 text-emerald-800 font-bold rounded-full text-sm border border-emerald-200'>
-                            For Postgraduate (PG) Students • FREE Registration (No Charges)
+                        <span className='px-4 py-1 bg-blue-100 text-blue-800 font-bold rounded-full text-xs sm:text-sm border border-blue-200 text-center'>
+                            For Postgraduate (PG) Students • Day 3 (20th March 2027)
                         </span>
                         <p className='w-full max-w-3xl text-sm sm:text-base leading-relaxed text-center text-gray-700 m-0'>
-                            The poster presentation is intended for postgraduate (PG) students who want to communicate research questions, methods, findings, or work in progress in a concise visual format. A poster should make the research problem, motivation, approach, and contribution understandable to an academic audience, encouraging focused discussion and peer feedback.
+                            The poster presentation is intended for postgraduate (PG) students to communicate research questions, methods, findings, or work in progress. Participants must submit both a PowerPoint presentation (PPT) and a Research Summary document.
                         </p>
 
-                        <div className="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm font-semibold text-gray-600">
-                            <span className="flex items-center gap-1 bg-blue-50 px-3 py-1 rounded-lg text-blue-800">
-                                <FaCheckCircle className="text-emerald-500" /> Individual Presentation
+                        {/* Updated Registration Fee & Track Info (Replaced outdated Free-for-all bubbles) */}
+                        <div className="flex flex-wrap items-center justify-center gap-3 mt-2 text-xs sm:text-sm font-semibold">
+                            <span className="flex items-center gap-1.5 bg-emerald-100 px-3.5 py-1.5 rounded-lg text-emerald-900 border border-emerald-200">
+                                <FaCheckCircle className="text-emerald-600" /> WCE Students: FREE
                             </span>
-                            <span className="flex items-center gap-1 bg-blue-50 px-3 py-1 rounded-lg text-blue-800">
-                                <FaCheckCircle className="text-emerald-500" /> Free of Cost
+                            <span className="flex items-center gap-1.5 bg-blue-50 px-3.5 py-1.5 rounded-lg text-blue-900 border border-blue-200">
+                                Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
                             </span>
-                            <span className="flex items-center gap-1 bg-blue-50 px-3 py-1 rounded-lg text-blue-800">
-                                <FaCheckCircle className="text-emerald-500" /> College ID Verification
+                            <span className="flex items-center gap-1.5 bg-slate-100 px-3.5 py-1.5 rounded-lg text-slate-800 border border-slate-200">
+                                <FaCheckCircle className="text-blue-600" /> College ID Verification
                             </span>
                         </div>
                     </div>
@@ -284,7 +305,7 @@ const PosterPresentation = () => {
                         <div className="h-0.5 w-12 bg-gray-300"></div>
                         <div className={`flex items-center gap-2 text-sm font-bold ${step === 1 ? "text-blue-700" : "text-gray-400"}`}>
                             <span className={`w-8 h-8 rounded-full flex items-center justify-center text-white ${step === 1 ? "bg-blue-600" : "bg-gray-400"}`}>2</span>
-                            <span>Poster & Abstract</span>
+                            <span>Poster &amp; Summary</span>
                         </div>
                     </div>
 
@@ -300,7 +321,7 @@ const PosterPresentation = () => {
                             {/* Slide 1: Basic Verification Details */}
                             <div className="w-full sm:min-w-full flex-shrink-0 box-border px-6 sm:px-8">
                                 <h4 className="text-lg font-bold text-center text-gray-900 mb-1">
-                                    Participant & Verification Details
+                                    Participant &amp; Verification Details
                                 </h4>
                                 <p className="text-xs text-gray-600 text-center mb-4">
                                     Please provide accurate details and upload your student ID card for eligibility verification.
@@ -424,21 +445,21 @@ const PosterPresentation = () => {
                                         isInvalid={fieldErrors.collegeIdCard}
                                     />
                                     <Form.Text className="text-xs text-gray-500">
-                                        Required for student verification. Maximum file size: 5MB.
+                                        Required for student verification.
                                     </Form.Text>
                                     <Form.Control.Feedback type="invalid">
-                                        Please upload your college ID card for verification.
+                                        Please upload a valid college ID card (.jpg, .jpeg, .png, or .pdf).
                                     </Form.Control.Feedback>
                                 </Form.Group>
                             </div>
 
-                            {/* Slide 2: Poster & Research Details */}
+                            {/* Slide 2: Poster & Research Details + Dual File Submission */}
                             <div className="w-full sm:min-w-full flex-shrink-0 box-border px-6 sm:px-8">
                                 <h4 className="text-lg font-bold text-center text-gray-900 mb-1">
-                                    Poster Presentation Information
+                                    Poster Presentation &amp; Submission
                                 </h4>
                                 <p className="text-xs text-gray-600 text-center mb-4">
-                                    Enter details regarding your PG research poster. Zero registration fees apply.
+                                    Enter your PG research poster details and upload both your PPT and Research Summary.
                                 </p>
 
                                 <FloatingLabel controlId="posterTitle" label="Poster / Research Title *" className="mb-3">
@@ -463,15 +484,15 @@ const PosterPresentation = () => {
                                         isInvalid={fieldErrors.researchDomain}
                                     >
                                         <option value="">Select Domain</option>
-                                        <option value="Artificial Intelligence & Machine Learning">Artificial Intelligence & Machine Learning</option>
-                                        <option value="Deep Learning & Neural Networks">Deep Learning & Neural Networks</option>
-                                        <option value="Computer Vision & Image Processing">Computer Vision & Image Processing</option>
+                                        <option value="Artificial Intelligence & Machine Learning">Artificial Intelligence &amp; Machine Learning</option>
+                                        <option value="Deep Learning & Neural Networks">Deep Learning &amp; Neural Networks</option>
+                                        <option value="Computer Vision & Image Processing">Computer Vision &amp; Image Processing</option>
                                         <option value="Natural Language Processing">Natural Language Processing</option>
-                                        <option value="Cloud, Distributed Systems & Big Data">Cloud, Distributed Systems & Big Data</option>
-                                        <option value="Cyber Security, Privacy & Cryptography">Cyber Security, Privacy & Cryptography</option>
-                                        <option value="Internet of Things (IoT) & Embedded Systems">Internet of Things (IoT) & Embedded Systems</option>
-                                        <option value="Software Engineering & DevOps">Software Engineering & DevOps</option>
-                                        <option value="Theoretical Computing & Algorithms">Theoretical Computing & Algorithms</option>
+                                        <option value="Cloud, Distributed Systems & Big Data">Cloud, Distributed Systems &amp; Big Data</option>
+                                        <option value="Cyber Security, Privacy & Cryptography">Cyber Security, Privacy &amp; Cryptography</option>
+                                        <option value="Internet of Things (IoT) & Embedded Systems">Internet of Things (IoT) &amp; Embedded Systems</option>
+                                        <option value="Software Engineering & DevOps">Software Engineering &amp; DevOps</option>
+                                        <option value="Theoretical Computing & Algorithms">Theoretical Computing &amp; Algorithms</option>
                                         <option value="Interdisciplinary Computing">Interdisciplinary Computing</option>
                                     </Form.Select>
                                     <Form.Control.Feedback type="invalid">
@@ -490,35 +511,86 @@ const PosterPresentation = () => {
                                     />
                                 </FloatingLabel>
 
-                                {/* Poster Document Upload */}
-                                <Form.Group controlId="document" className="mb-4 bg-white/70 p-3 rounded-xl border border-gray-200">
+                                {/* 1. PowerPoint Presentation Upload */}
+                                <Form.Group controlId="document" className="mb-3 bg-white/70 p-3 rounded-xl border border-gray-200">
                                     <Form.Label className="font-bold text-sm text-gray-900 flex items-center gap-2">
-                                        <FaFileUpload className="text-blue-600" /> Upload Poster Document / Abstract (PDF) *
+                                        <FaFilePowerpoint className="text-orange-600" /> Upload PowerPoint Presentation (.ppt, .pptx) *
                                     </Form.Label>
                                     <Form.Control
                                         type="file"
                                         name="document"
-                                        accept=".pdf"
+                                        accept=".ppt,.pptx"
                                         onChange={handleChange}
                                         isInvalid={fieldErrors.document}
                                     />
                                     <Form.Text className="text-xs text-gray-500">
-                                        Upload your one-page abstract or poster outline in PDF format.
+                                        Required: PowerPoint presentation in .ppt or .pptx format.
                                     </Form.Text>
                                     <Form.Control.Feedback type="invalid">
-                                        Please upload your poster abstract/document.
+                                        Please upload a valid PowerPoint file (.ppt or .pptx).
                                     </Form.Control.Feedback>
                                 </Form.Group>
 
-                                {/* Free Confirmation Notice */}
-                                <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center mb-2">
-                                    <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">
-                                        Registration Fee: Free of Cost (₹0/-)
-                                    </span>
-                                    <p className="text-[11px] text-emerald-700 m-0">
-                                        No payment or transaction details required for Poster Presentation.
+                                {/* 2. Research Summary Upload */}
+                                <Form.Group controlId="researchSummary" className="mb-3 bg-white/70 p-3 rounded-xl border border-gray-200">
+                                    <Form.Label className="font-bold text-sm text-gray-900 flex items-center gap-2">
+                                        <FaFileWord className="text-blue-600" /> Upload Research Summary (.doc, .docx) *
+                                    </Form.Label>
+                                    <Form.Control
+                                        type="file"
+                                        name="researchSummary"
+                                        accept=".doc,.docx"
+                                        onChange={handleChange}
+                                        isInvalid={fieldErrors.researchSummary}
+                                    />
+                                    <Form.Text className="text-xs text-gray-500">
+                                        Required: Research summary document in .doc or .docx format.
+                                    </Form.Text>
+                                    <Form.Control.Feedback type="invalid">
+                                        Please upload a valid Research Summary document (.doc or .docx).
+                                    </Form.Control.Feedback>
+                                </Form.Group>
+
+                                {/* Template Status / Download Links */}
+                                {SUBMISSION_TEMPLATES.some((t) => t.available && t.url) ? (
+                                    <div className="flex flex-wrap gap-2 mb-3">
+                                        {SUBMISSION_TEMPLATES.filter((t) => t.available && t.url).map((tpl) => (
+                                            <a
+                                                key={tpl.id}
+                                                href={tpl.url}
+                                                download
+                                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold bg-white text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-50"
+                                            >
+                                                <FaDownload size={11} /> {tpl.label}
+                                            </a>
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <p className="text-[11px] text-gray-600 text-center mb-3">
+                                        Official PPT and Research Summary templates will be available in the Submission Guidelines section shortly.
                                     </p>
-                                </div>
+                                )}
+
+                                {/* Dynamic Fee Notice */}
+                                {isWCE ? (
+                                    <div className="p-3 bg-emerald-50 rounded-xl border border-emerald-200 text-center mb-2">
+                                        <span className="text-xs font-bold text-emerald-800 uppercase tracking-wide">
+                                            WCE Students: FREE Registration
+                                        </span>
+                                        <p className="text-[11px] text-emerald-700 m-0">
+                                            Free registration applies exclusively to Walchand College of Engineering students.
+                                        </p>
+                                    </div>
+                                ) : (
+                                    <div className="p-3 bg-blue-50 rounded-xl border border-blue-200 text-center mb-2">
+                                        <span className="text-xs font-bold text-blue-900 uppercase tracking-wide">
+                                            Students from Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
+                                        </span>
+                                        <p className="text-[11px] text-blue-700 m-0">
+                                            Applicable fee is per team for participants from non-WCE institutions.
+                                        </p>
+                                    </div>
+                                )}
                             </div>
                         </div>
 
@@ -540,7 +612,7 @@ const PosterPresentation = () => {
                                     className='px-6 py-2.5 text-sm font-bold text-white rounded-xl bg-blue-600 hover:bg-blue-700 shadow-md transition-all'
                                     onClick={handleNext}
                                 >
-                                    Next: Research Details
+                                    Next: Poster &amp; Summary
                                 </button>
                             )}
 
@@ -549,7 +621,7 @@ const PosterPresentation = () => {
                                     type="submit"
                                     className="px-6 py-2.5 text-sm font-bold text-white rounded-xl bg-blue-600 hover:bg-blue-700 shadow-md transition-all"
                                 >
-                                    Submit Free Registration
+                                    Submit Registration
                                 </button>
                             )}
                         </div>

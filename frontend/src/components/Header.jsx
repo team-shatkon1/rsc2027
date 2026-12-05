@@ -1,5 +1,6 @@
 import React from "react";
 import Countdown from "./Countdown";
+import { SYMPOSIUM_INFO } from "../constants";
 
 const Header = () => {
     return (
@@ -19,7 +20,7 @@ const Header = () => {
                     id="year"
                     className="text-2xl font-black lg:text-4xl text-white tracking-wider"
                 >
-                    11 MARCH 2027
+                    {SYMPOSIUM_INFO.shortDateLabel}
                 </div>
                 <div
                     id="tagline"
@@ -28,7 +29,7 @@ const Header = () => {
                     INNOVATE | PRESENT | INSPIRE
                 </div>
                 <p className="mt-4 text-sm sm:text-base font-medium text-gray-200 text-center max-w-2xl leading-relaxed">
-                    A three-day premier academic symposium combining postgraduate research posters, undergraduate innovative prototypes, and a dedicated Ph.D. Research Workshop featuring 30-minute one-on-one domain expert mentoring.
+                    A three-day premier academic symposium featuring a dedicated Ph.D. Research Workshop with four research problem-solving sessions and 30-minute one-on-one domain expert mentoring, alongside postgraduate research posters and undergraduate innovative prototypes.
                 </p>
 
                 {/* Direct Action Buttons */}

@@ -56,7 +56,7 @@ const WorkshopHighlight = () => {
             <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-8 sm:p-12 shadow-xl border border-blue-900/50 relative overflow-hidden">
                 <div className="relative z-10">
                     <div className="inline-block bg-blue-500/20 border border-blue-400/30 px-3.5 py-1 rounded-full text-blue-200 text-xs font-semibold uppercase tracking-wider mb-4">
-                        Day 3 Signature Feature
+                        Day 2 Signature Feature
                     </div>
 
                     <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-3">

@@ -1,46 +1,12 @@
 import React from "react";
 import { Link } from "react-router-dom";
-
-const topics = [
-    {
-        id: 1,
-        title: "Poster Presentation",
-        subtitle: "PG Students • Individual",
-        feeBadge: "FREE",
-        description:
-            "Intended for postgraduate (PG) students to communicate research questions, methods, findings, or work in progress in a concise visual format. Encourages focused academic discussion and peer feedback.",
-        logo: "/activities/2.png",
-        url: "/posterpresentation",
-        ctaText: "Register for Poster (Free)",
-        highlight: false,
-    },
-    {
-        id: 2,
-        title: "Innovative Project Showcasing",
-        subtitle: "UG Students • Teams up to 3",
-        feeBadge: "FREE",
-        description:
-            "Intended for undergraduate (UG) teams to present a project, prototype, or technical solution. Teams explain the problem addressed, design, implementation, and potential value to academic and industry judges.",
-        logo: "/activities/1.png",
-        url: "/ips",
-        ctaText: "Register for IPS (Free)",
-        highlight: false,
-    },
-    {
-        id: 3,
-        title: "Ph.D. Research Workshop",
-        subtitle: "Ph.D. Scholars & Researchers",
-        feeBadge: "₹800 / ₹1000",
-        description:
-            "A hands-on workshop focused on research problem-solving, literature synthesis, and methodology. Features an individual 30-minute one-on-one consultation with an expert matched to your research domain.",
-        logo: "/activities/3.png",
-        url: "/phd-workshop",
-        ctaText: "Register for Workshop (Paid)",
-        highlight: true,
-    },
-];
+import { TRACK_ACTIVITIES, FEATURE_FLAGS } from "../constants";
 
 const FeaturedActivities = () => {
+    const visibleTracks = TRACK_ACTIVITIES.filter(
+        (track) => track.id !== "hackathon" || FEATURE_FLAGS.enableHackathon
+    );
+
     return (
         <section id="activities" data-aos='fade-up' className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-12">
@@ -51,12 +17,12 @@ const FeaturedActivities = () => {
                     Featured Activities
                 </h2>
                 <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-                    Three dedicated events designed to support academic inquiry, technical creativity, and doctoral research.
+                    Three dedicated tracks designed to support doctoral research, academic inquiry, and technical innovation.
                 </p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mx-auto">
-                {topics.map((topic) => (
+                {visibleTracks.map((topic) => (
                     <div
                         key={topic.id}
                         className={`group relative justify-between backdrop-blur-md rounded-2xl shadow-sm hover:shadow-md transition-all flex flex-col p-6 duration-300 ease-in-out ${
@@ -76,21 +42,25 @@ const FeaturedActivities = () => {
                                 <div className="w-14 h-14 rounded-xl bg-white border border-gray-200 flex items-center justify-center p-2 flex-shrink-0">
                                     <img src={topic.logo} className="w-full h-full object-contain" alt={topic.title} />
                                 </div>
-                                <div>
+                                <div className="min-w-0">
                                     <h3 className="text-xl font-bold text-gray-900 leading-snug">
                                         {topic.title}
                                     </h3>
-                                    <div className="flex items-center gap-2 mt-1">
-                                        <span className="text-xs text-gray-500 font-medium">{topic.subtitle}</span>
-                                        <span className={`text-[11px] font-bold px-2 py-0.5 rounded-full ${
-                                            topic.feeBadge === "FREE"
-                                                ? "bg-green-100 text-green-700"
-                                                : "bg-blue-100 text-blue-800"
-                                        }`}>
-                                            {topic.feeBadge}
-                                        </span>
-                                    </div>
+                                    <div className="text-xs text-gray-500 font-medium mt-0.5">{topic.subtitle}</div>
                                 </div>
+                            </div>
+
+                            <div className="flex flex-wrap gap-2">
+                                <span className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full ${
+                                    topic.wceBadge.includes("FREE")
+                                        ? "bg-emerald-100 text-emerald-800 border border-emerald-200"
+                                        : "bg-indigo-100 text-indigo-800 border border-indigo-200"
+                                }`}>
+                                    {topic.wceBadge}
+                                </span>
+                                <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
+                                    {topic.otherFeeBadge}
+                                </span>
                             </div>
 
                             <p className="text-gray-600 text-sm leading-relaxed text-justify">

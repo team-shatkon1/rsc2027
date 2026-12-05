@@ -1,13 +1,8 @@
 import React from 'react';
 import { FaPhone, FaLocationDot, FaEnvelope, FaGlobe } from "react-icons/fa6";
+import { CONTACTS, SYMPOSIUM_INFO } from "../constants";
 
 const Contact = () => {
-	const contacts = [
-		{ name: "Mr. H. R. Chandoba", role: "Organizing Committee", phone: "8007916440" },
-		{ name: "Ms. A. B. Patil", role: "Organizing Committee", phone: "7758998115" },
-		{ name: "Mr. S. V. Kulkarni", role: "Organizing Committee", phone: "8329391723" },
-	];
-
 	return (
 		<div data-aos='fade-up' id="contact" className="text-black mb-5 pt-28 lg:w-[85%] mx-auto pb-8 px-6 lg:px-4">
 			<div>
@@ -49,7 +44,7 @@ const Contact = () => {
 							</div>
 
 							<h3 className="text-xl font-bold mb-2">Symposium Secretariat</h3>
-							
+
 							<div className="flex items-start space-x-3 text-gray-800">
 								<FaLocationDot className="text-blue-600 mt-1 flex-shrink-0" size={16} />
 								<span className="text-sm">
@@ -59,15 +54,15 @@ const Contact = () => {
 
 							<div className="flex items-center space-x-3 text-gray-800">
 								<FaEnvelope className="text-blue-600 flex-shrink-0" size={16} />
-								<a href="mailto:wceacmsc@gmail.com" className="text-sm text-blue-700 hover:underline font-semibold">
-									wceacmsc@gmail.com
+								<a href={`mailto:${SYMPOSIUM_INFO.email}`} className="text-sm text-blue-700 hover:underline font-semibold">
+									{SYMPOSIUM_INFO.email}
 								</a>
 							</div>
 
 							<div className="flex items-center space-x-3 text-gray-800">
 								<FaGlobe className="text-blue-600 flex-shrink-0" size={16} />
-								<a href="https://rsc.wce.ac.in/" target="_blank" rel="noopener noreferrer" className="text-sm text-blue-700 hover:underline font-semibold">
-									https://rsc.wce.ac.in/
+								<a href={SYMPOSIUM_INFO.website} target="_blank" rel="noopener noreferrer" className="text-sm text-blue-700 hover:underline font-semibold">
+									{SYMPOSIUM_INFO.website}
 								</a>
 							</div>
 						</div>
@@ -77,12 +72,12 @@ const Contact = () => {
 								Event Coordinators & Contact
 							</h4>
 							<div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-								{contacts.map((c, i) => (
+								{CONTACTS.map((c, i) => (
 									<div key={i} className="flex items-center gap-2.5 p-2.5 rounded-lg bg-gray-50 border border-gray-100">
 										<FaPhone className="text-blue-600 text-xs flex-shrink-0" />
-										<div className="text-xs">
-											<div className="font-bold text-gray-900">{c.name}</div>
-											<a href={`tel:${c.phone}`} className="text-blue-600 hover:underline font-semibold">
+										<div className="text-xs min-w-0">
+											<div className="font-bold text-gray-900 break-words">{c.name}</div>
+											<a href={`tel:${c.tel}`} className="text-blue-600 hover:underline font-semibold whitespace-nowrap">
 												+91 {c.phone}
 											</a>
 										</div>

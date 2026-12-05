@@ -12,6 +12,7 @@ const posterSchema = new mongoose.Schema({
     researchDomain: { type: String, default: "" },
     abstractText: { type: String, default: "" },
     documentURL: { type: String, required: true },
+    researchSummaryURL: { type: String },
     collegeIdURL: { type: String },
 }, { timestamps: true });
 
