@@ -7,6 +7,7 @@ import Background from "./components/Background";
 import IPS from "./components/IPS";
 import PosterPresentation from "./components/PosterPresentation";
 import PhDWorkshop from "./components/PhDWorkshop";
+import PhDWorkshopDetails from "./components/PhDWorkshopDetails";
 import Contact from "./components/Contact";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
@@ -30,6 +31,8 @@ const App = () => {
                         <Route path="/ips" element={<IPS />} />
                         <Route path="/posterpresentation" element={<PosterPresentation />} />
                         <Route path="/phd-workshop" element={<PhDWorkshop />} />
+                        <Route path="/phd-workshop-details" element={<PhDWorkshopDetails />} />
+                        <Route path="/workshop-details" element={<PhDWorkshopDetails />} />
                         <Route path="/workshop" element={<PhDWorkshop />} />
                         <Route path="/researchpresentation" element={<PhDWorkshop />} />
                         <Route path="/contact" element={<Contact />} />

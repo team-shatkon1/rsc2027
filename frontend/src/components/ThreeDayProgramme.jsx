@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { FaChalkboardTeacher, FaUserGraduate, FaLightbulb } from "react-icons/fa";
 import { DAY1_WORKSHOP_SESSIONS } from "../constants";
 
-const ThreeDayProgramme = ({ showMentoring = false, onToggleMentoring }) => {
+const ThreeDayProgramme = () => {
     return (
         <section id="programme" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-12">
@@ -72,13 +72,12 @@ const ThreeDayProgramme = ({ showMentoring = false, onToggleMentoring }) => {
                     </div>
 
                     <div className="pt-3 border-t border-gray-200 flex gap-2">
-                        <button
-                            type="button"
-                            onClick={onToggleMentoring}
+                        <Link
+                            to="/phd-workshop-details"
                             className="flex-1 text-center py-2 px-3 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors"
                         >
-                            {showMentoring ? "Hide Details" : "Know More"}
-                        </button>
+                            Know More
+                        </Link>
                         <Link
                             to="/phd-workshop"
                             className="flex-1 text-center py-2 px-3 text-xs font-bold rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 transition-colors"

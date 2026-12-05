@@ -34,30 +34,30 @@ const Countdown = () => {
   }, []);
 
   return (
-    <div className="flex justify-center items-center w-full lg:w-1/2 object-contain mx-auto mb-8 text-pink-200">
-      <div className="text-center px-3 w-20 sm:w-24 bg-transparent border-r-2 border-blue-100">
-        <span className="text-blue-100 font-bold text-3xl sm:text-5xl leading-none">
+    <div className="grid grid-cols-4 w-full max-w-md sm:max-w-lg mx-auto mt-2 text-pink-200">
+      <div className="flex flex-col items-center justify-center text-center px-1.5 sm:px-4 bg-transparent border-r-2 border-blue-100/80">
+        <span className="text-blue-100 font-bold text-2xl sm:text-4xl lg:text-5xl leading-none tabular-nums">
           {days}
         </span>
-        <p className="text-blue-200 font-bold text-md sm:text-lg">DAYS</p>
+        <p className="text-blue-200 font-bold text-xs sm:text-base lg:text-lg mt-1 mb-0 tracking-wider">DAYS</p>
       </div>
-      <div className="text-center px-3 w-20 sm:w-24 bg-transparent border-r-2 border-blue-100">
-        <span className="text-blue-100 font-bold text-3xl sm:text-5xl leading-none">
+      <div className="flex flex-col items-center justify-center text-center px-1.5 sm:px-4 bg-transparent border-r-2 border-blue-100/80">
+        <span className="text-blue-100 font-bold text-2xl sm:text-4xl lg:text-5xl leading-none tabular-nums">
           {hours}
         </span>
-        <p className="text-blue-200 font-bold text-md sm:text-lg">HRS</p>
+        <p className="text-blue-200 font-bold text-xs sm:text-base lg:text-lg mt-1 mb-0 tracking-wider">HRS</p>
       </div>
-      <div className="text-center px-3 w-20 sm:w-24 bg-transparent border-r-2 border-blue-100">
-        <span className="text-blue-100 font-bold text-3xl sm:text-5xl leading-none">
+      <div className="flex flex-col items-center justify-center text-center px-1.5 sm:px-4 bg-transparent border-r-2 border-blue-100/80">
+        <span className="text-blue-100 font-bold text-2xl sm:text-4xl lg:text-5xl leading-none tabular-nums">
           {minutes}
         </span>
-        <p className="text-blue-200 font-bold text-md sm:text-lg">MINS</p>
+        <p className="text-blue-200 font-bold text-xs sm:text-base lg:text-lg mt-1 mb-0 tracking-wider">MINS</p>
       </div>
-      <div className="text-center px-3 w-20 sm:w-24 bg-transparent">
-        <span className="text-blue-100 font-bold text-3xl sm:text-5xl leading-none">
+      <div className="flex flex-col items-center justify-center text-center px-1.5 sm:px-4 bg-transparent">
+        <span className="text-blue-100 font-bold text-2xl sm:text-4xl lg:text-5xl leading-none tabular-nums">
           {seconds}
         </span>
-        <p className="text-blue-200 font-bold text-md sm:text-lg">SECS</p>
+        <p className="text-blue-200 font-bold text-xs sm:text-base lg:text-lg mt-1 mb-0 tracking-wider">SECS</p>
       </div>
     </div>
   );
