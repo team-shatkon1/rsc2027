@@ -243,9 +243,9 @@ export const COMMITTEES = {
         info: "WCE Sangli",
     },
     organizing: [
-        { id: 1, name: "Mr. A. A. Urunkar", post: "Department of CSE", info: "WCE Sangli" },
-        { id: 2, name: "Ms. A. S. Pawar", post: "Department of CSE", info: "WCE Sangli" },
-        { id: 3, name: "Ms. N. L. Mudegol", post: "Department of CSE", info: "WCE Sangli" },
+        { id: 1, name: "Ms. N. L. Mudegol", post: "Department of CSE", info: "WCE Sangli" },
+        { id: 2, name: "Mr. A. A. Urunkar", post: "Department of CSE", info: "WCE Sangli" },
+        { id: 3, name: "Ms. A. S. Pawar", post: "Department of CSE", info: "WCE Sangli" },
         { id: 4, name: "Mr. K. S. Khandagle", post: "Department of CSE", info: "WCE Sangli" },
         { id: 5, name: "Mr. V. R. Mali", post: "Department of CSE", info: "WCE Sangli" },
         { id: 6, name: "Mr. M. G. Rathi", post: "Department of IT", info: "WCE Sangli" },
