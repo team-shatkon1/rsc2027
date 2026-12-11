@@ -1,9 +1,10 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaChalkboardTeacher, FaUserGraduate, FaLightbulb } from "react-icons/fa";
-import { DAY1_WORKSHOP_SESSIONS } from "../constants";
+import { DAY1_WORKSHOP_SESSIONS, REGISTRATION_FEES, ABSTRACT_PUBLICATION_NOTICE } from "../constants";
 
 const ThreeDayProgramme = () => {
+    const workshopFees = REGISTRATION_FEES.workshop;
     return (
         <section id="programme" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-12">
@@ -60,7 +61,7 @@ const ThreeDayProgramme = () => {
                             <p className="text-gray-700 text-sm leading-relaxed mb-3 text-justify">
                                 Each participant receives a dedicated 30-minute individual session with an expert matched to their research domain. Bring your abstract and real research bottlenecks to receive personalized guidance on your methodology and actionable next steps.
                             </p>
-                            <div className="bg-gray-50/90 p-3 rounded-xl border border-gray-200 text-xs text-gray-800">
+                            <div className="bg-gray-50/90 p-3 rounded-xl border border-gray-200 text-xs text-gray-800 mb-3">
                                 <p className="font-bold mb-1 flex items-center gap-1.5">
                                     <FaLightbulb className="text-amber-500" /> Core Message:
                                 </p>
@@ -68,6 +69,12 @@ const ThreeDayProgramme = () => {
                                     Not just learning about research. Getting guidance on your own research.
                                 </p>
                             </div>
+                            <p className="text-xs text-gray-800 font-semibold mb-2">
+                                Fee: Early Bird {workshopFees.earlyBirdFee} | Late {workshopFees.lateFee} — Includes: {workshopFees.includes}
+                            </p>
+                            <p className="text-xs font-bold text-gray-900 m-0">
+                                {ABSTRACT_PUBLICATION_NOTICE}
+                            </p>
                         </div>
                     </div>
 

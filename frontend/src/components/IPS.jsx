@@ -375,6 +375,9 @@ const IPS = () => {
                             <span className="text-blue-900">
                                 Other Institutes: Regular {ipsFees.regularFee} | Late {ipsFees.lateFee} ({ipsFees.feeBasis})
                             </span>
+                            <span className="text-gray-800">
+                                Includes: {ipsFees.includes}
+                            </span>
                             <span className="flex items-center gap-1.5 text-purple-800">
                                 <FaUsers className="text-purple-500" /> Max Team Size: 3 Members
                             </span>
@@ -789,7 +792,7 @@ const IPS = () => {
                                             WCE Students: FREE Registration
                                         </span>
                                         <p className="text-[11px] text-emerald-700 m-0">
-                                            Free registration applies exclusively to Walchand College of Engineering students.
+                                            Free registration applies exclusively to Walchand College of Engineering students. Includes: {ipsFees.includes}.
                                         </p>
                                     </div>
                                 ) : (
@@ -798,7 +801,7 @@ const IPS = () => {
                                             Students from Other Institutes: Regular {ipsFees.regularFee} | Late {ipsFees.lateFee} ({ipsFees.feeBasis})
                                         </span>
                                         <p className="text-[11px] text-blue-700 m-0">
-                                            Applicable fee is per team for participants from non-WCE institutions.
+                                            Applicable fee is per team for participants from non-WCE institutions. Includes: {ipsFees.includes}.
                                         </p>
                                     </div>
                                 )}

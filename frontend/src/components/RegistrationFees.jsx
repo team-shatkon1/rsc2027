@@ -62,6 +62,9 @@ const RegistrationFees = () => {
                                         <div className="text-xs text-gray-600 mt-1">
                                             Late Registration — <span className="font-semibold text-gray-900">{plan.lateFee}</span>
                                         </div>
+                                        <div className="text-xs font-semibold text-gray-800 mt-2 pt-2 border-t border-gray-200">
+                                            Includes: {plan.includes}
+                                        </div>
                                     </div>
                                 </div>
                             ) : (
@@ -72,6 +75,9 @@ const RegistrationFees = () => {
                                     <div className="text-3xl font-extrabold text-gray-900">{plan.earlyBirdFee}</div>
                                     <div className="text-xs text-gray-600 mt-2">
                                         Late Registration — <span className="font-semibold text-gray-900">{plan.lateFee}</span>
+                                    </div>
+                                    <div className="text-xs font-semibold text-gray-800 mt-2.5 pt-2 border-t border-gray-200">
+                                        Includes: {plan.includes}
                                     </div>
                                 </div>
                             )}

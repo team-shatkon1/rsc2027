@@ -5,8 +5,10 @@ import Swal from "sweetalert2";
 import { InfinitySpin } from 'react-loader-spinner';
 import Background from './Background';
 import { FaGraduationCap, FaUserTie, FaFilePdf, FaIdCard, FaQrcode, FaCheckCircle } from 'react-icons/fa';
+import { REGISTRATION_FEES, ABSTRACT_PUBLICATION_NOTICE } from '../constants';
 
 const PhDWorkshop = () => {
+    const workshopFees = REGISTRATION_FEES.workshop;
     useEffect(() => {
         const link = document.createElement("link");
         link.rel = "stylesheet";
@@ -230,15 +232,18 @@ const PhDWorkshop = () => {
 
                         <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 mt-1 text-xs font-bold">
                             <span className="text-green-800">
-                                Early Bird: ₹800/-
+                                Early Bird: {workshopFees.earlyBirdFee}
                             </span>
                             <span className="text-amber-800">
-                                Late Registration: ₹1000/-
+                                Late Registration: {workshopFees.lateFee}
                             </span>
                             <span className="text-blue-800">
                                 30-Min Mentoring Included
                             </span>
                         </div>
+                        <p className="text-xs sm:text-sm font-semibold text-gray-800 text-center m-0">
+                            Includes: {workshopFees.includes}
+                        </p>
                     </div>
 
                     {/* Step indicator */}
@@ -426,6 +431,9 @@ const PhDWorkshop = () => {
                                     <p className="text-[11px] text-gray-500 mt-1">
                                         Must include: Problem statement, current methodology, progress, and key questions for mentoring.
                                     </p>
+                                    <p className="text-xs font-bold text-gray-900 mt-2 mb-0">
+                                        {ABSTRACT_PUBLICATION_NOTICE}
+                                    </p>
                                 </Form.Group>
                             </div>
 
@@ -462,12 +470,15 @@ const PhDWorkshop = () => {
 
                                     <div className="flex gap-4 mt-2 text-xs font-bold">
                                         <span className="text-gray-800">
-                                            Early Bird: ₹800/-
+                                            Early Bird: {workshopFees.earlyBirdFee}
                                         </span>
                                         <span className="text-amber-700">
-                                            Late: ₹1000/-
+                                            Late: {workshopFees.lateFee}
                                         </span>
                                     </div>
+                                    <p className="text-[11px] font-semibold text-gray-700 mt-1 mb-0 text-center">
+                                        Includes: {workshopFees.includes}
+                                    </p>
                                     <p className="text-[11px] text-gray-500 mt-1 text-center">
                                         Scan using Google Pay, PhonePe, Paytm, or any UPI App.
                                     </p>

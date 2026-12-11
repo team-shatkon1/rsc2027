@@ -5,7 +5,7 @@ import Swal from "sweetalert2";
 import { InfinitySpin } from 'react-loader-spinner';
 import Background from './Background';
 import { FaIdCard, FaCheckCircle, FaFilePowerpoint, FaFileWord, FaDownload } from 'react-icons/fa';
-import { REGISTRATION_FEES, SUBMISSION_TEMPLATES } from '../constants';
+import { REGISTRATION_FEES, SUBMISSION_TEMPLATES, ABSTRACT_PUBLICATION_NOTICE } from '../constants';
 
 const hasAllowedExt = (file, allowedExts) => {
     if (!file || !file.name) return false;
@@ -288,6 +288,9 @@ const PosterPresentation = () => {
                             </span>
                             <span className="text-blue-900">
                                 Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
+                            </span>
+                            <span className="text-gray-800">
+                                Includes: {posterFees.includes}
                             </span>
                             <span className="flex items-center gap-1.5 text-slate-800">
                                 <FaCheckCircle className="text-blue-600" /> College ID Verification
@@ -577,7 +580,7 @@ const PosterPresentation = () => {
                                             WCE Students: FREE Registration
                                         </span>
                                         <p className="text-[11px] text-emerald-700 m-0">
-                                            Free registration applies exclusively to Walchand College of Engineering students.
+                                            Free registration applies exclusively to Walchand College of Engineering students. Includes: {posterFees.includes}.
                                         </p>
                                     </div>
                                 ) : (
@@ -586,10 +589,14 @@ const PosterPresentation = () => {
                                             Students from Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
                                         </span>
                                         <p className="text-[11px] text-blue-700 m-0">
-                                            Applicable fee is per team for participants from non-WCE institutions.
+                                            Applicable fee is per team for participants from non-WCE institutions. Includes: {posterFees.includes}.
                                         </p>
                                     </div>
                                 )}
+
+                                <p className="text-xs font-bold text-gray-900 text-center mt-2 mb-0">
+                                    {ABSTRACT_PUBLICATION_NOTICE}
+                                </p>
                             </div>
                         </div>
 

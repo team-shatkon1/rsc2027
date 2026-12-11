@@ -1,6 +1,6 @@
 import { IoSend } from "react-icons/io5";
 import { FaDownload, FaClock } from "react-icons/fa";
-import { SUBMISSION_REQUIREMENTS, SUBMISSION_TEMPLATES } from "../constants";
+import { SUBMISSION_REQUIREMENTS, SUBMISSION_TEMPLATES, ABSTRACT_PUBLICATION_NOTICE } from "../constants";
 
 const SubmissionGuidelines = () => {
     return (
@@ -29,6 +29,13 @@ const SubmissionGuidelines = () => {
                         </div>
                     </div>
                 ))}
+            </div>
+
+            {/* Abstract Publication Condition */}
+            <div className="mx-auto max-w-5xl mt-6 bg-white/80 backdrop-blur-md rounded-2xl p-5 border border-gray-200 shadow-sm">
+                <p className="text-sm sm:text-base font-bold text-gray-900 text-center m-0">
+                    {ABSTRACT_PUBLICATION_NOTICE}
+                </p>
             </div>
 
             {/* Official Submission Templates Area */}

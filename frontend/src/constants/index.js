@@ -31,10 +31,12 @@ export const REGISTRATION_FEES = {
         regularFee: "₹199/-",
         lateFee: "₹250/-",
         feeBasis: "per team",
+        includes: "Breakfast and Tea",
         link: "/posterpresentation",
         features: [
             "Free registration exclusively for WCE students",
             "Regular: ₹199/- per team | Late: ₹250/- per team (Other Institutes)",
+            "Includes: Breakfast and Tea",
             "Requires both PowerPoint Presentation (PPT) and Research Summary",
             "Constructive feedback from academic evaluators",
             "College ID card verification",
@@ -49,11 +51,13 @@ export const REGISTRATION_FEES = {
         regularFee: "₹199/-",
         lateFee: "₹250/-",
         feeBasis: "per team",
+        includes: "Breakfast and Tea",
         maxTeamSize: 3,
         link: "/ips",
         features: [
             "Free registration exclusively for WCE students",
             "Regular: ₹199/- per team | Late: ₹250/- per team (Other Institutes)",
+            "Includes: Breakfast and Tea",
             "Team participation: 1 to 3 members (including team leader)",
             "Requires both PowerPoint Presentation (PPT) and Research Summary",
             "Evaluation by academic and industry judges",
@@ -65,8 +69,10 @@ export const REGISTRATION_FEES = {
         target: "Ph.D. Scholars & Researchers",
         earlyBirdFee: "₹800/-",
         lateFee: "₹1000/-",
+        includes: "2 days of Breakfast, Lunch, and Tea. Notepad and Pen kit will be provided.",
         link: "/phd-workshop",
         features: [
+            "Includes: 2 days of Breakfast, Lunch, and Tea. Notepad and Pen kit will be provided.",
             "Day 1: Four structured Research Problem-Solving sessions",
             "Day 2: Dedicated 30-minute 1-on-1 expert mentoring session",
             "Advance domain-based abstract review",
@@ -75,6 +81,9 @@ export const REGISTRATION_FEES = {
         ],
     },
 };
+
+export const ABSTRACT_PUBLICATION_NOTICE =
+    "Abstracts submitted by faculty members and M.Tech. students will be published in the RSC Proceedings carrying an ISBN. These abstracts will not be considered for any further publication.";
 
 export const TRACK_ACTIVITIES = [
     {
@@ -250,7 +259,7 @@ export const COMMITTEES = {
         { id: 5, name: "Mr. V. R. Mali", post: "Department of CSE", info: "WCE Sangli" },
         { id: 6, name: "Mr. M. G. Rathi", post: "Department of IT", info: "WCE Sangli" },
         { id: 7, name: "Mr. S. V. Kulkarni", post: "Department of IT", info: "WCE Sangli" },
-        { id: 8, name: "Ms. S. S. Solapure", post: "Department of IT", info: "WCE Sangli" },
+        { id: 8, name: "Dr. S. S. Solapure", post: "Department of IT", info: "WCE Sangli" },
         { id: 9, name: "Ms. S. S. Malgave", post: "Department of AI&ML", info: "WCE Sangli" },
         { id: 10, name: "Dr. M. M. Patil", post: "Department of AI&ML", info: "WCE Sangli" },
     ],
