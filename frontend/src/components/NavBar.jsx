@@ -31,56 +31,56 @@ const Navbar = () => {
 				</Link>
 
 				{/* Middle Section - Desktop Navigation Links */}
-				<div className="hidden lg:flex gap-6 flex-grow justify-center items-center">
+				<div className="hidden lg:flex gap-4 xl:gap-6 flex-grow justify-center items-center">
 					<Link
 						to="/"
 						onClick={() => window.scrollTo(0, 0)}
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Home
 					</Link>
 					<HashLink
 						smooth
 						to="/#about"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						About
 					</HashLink>
 					<HashLink
 						smooth
 						to="/#programme"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Programme
 					</HashLink>
 					<HashLink
 						smooth
 						to="/#organizers"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Committee
 					</HashLink>
 					<Link
 						to="/posterpresentation"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Poster (PG)
 					</Link>
 					<Link
 						to="/ips"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						IPS (UG)
 					</Link>
 					<Link
 						to="/phd-workshop"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Ph.D. Workshop
 					</Link>
 					<Link
 						to="/contact"
-						className="text-sm text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
+						className="text-base whitespace-nowrap text-gray-800 hover:text-blue-600 transition-colors duration-200 font-semibold"
 					>
 						Contact
 					</Link>
@@ -121,7 +121,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Home
 					</Link>
@@ -129,7 +129,7 @@ const Navbar = () => {
 						smooth
 						to="/#about"
 						onClick={() => setIsMenuOpen(false)}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						About
 					</HashLink>
@@ -137,7 +137,7 @@ const Navbar = () => {
 						smooth
 						to="/#programme"
 						onClick={() => setIsMenuOpen(false)}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Programme Overview
 					</HashLink>
@@ -145,7 +145,7 @@ const Navbar = () => {
 						smooth
 						to="/#organizers"
 						onClick={() => setIsMenuOpen(false)}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Organizing Committee
 					</HashLink>
@@ -155,7 +155,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Poster Presentation (PG)
 					</Link>
@@ -165,7 +165,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Innovative Project Showcasing (UG)
 					</Link>
@@ -175,7 +175,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Ph.D. Research Workshop
 					</Link>
@@ -185,7 +185,7 @@ const Navbar = () => {
 							setIsMenuOpen(false);
 							window.scrollTo(0, 0);
 						}}
-						className="text-base text-gray-800 hover:text-blue-600 font-semibold"
+						className="text-lg text-gray-800 hover:text-blue-600 font-semibold"
 					>
 						Contact Us
 					</Link>
