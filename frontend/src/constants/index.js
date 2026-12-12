@@ -72,9 +72,9 @@ export const REGISTRATION_FEES = {
         includes: "2 days of Breakfast, Lunch, and Tea. Notepad and Pen kit will be provided.",
         link: "/phd-workshop",
         features: [
-            "Includes: 2 days of Breakfast, Lunch, and Tea. Notepad and Pen kit will be provided.",
             "Day 1: Four structured Research Problem-Solving sessions",
             "Day 2: Dedicated 30-minute 1-on-1 expert mentoring session",
+            "Includes: 2 days of Breakfast, Lunch, and Tea. Notepad and Pen kit will be provided.",
             "Advance domain-based abstract review",
             "Guidance on bottlenecks, methodology, and validation",
             "Online fee payment with receipt upload",
@@ -130,19 +130,19 @@ export const TRACK_ACTIVITIES = [
 export const DAY1_WORKSHOP_SESSIONS = [
     {
         session: "Session 1",
-        title: "Research Gap Identification and Problem Formulation using AI tools",
+        title: "Using AI Tools for Research Gap Identification and Problem Formulation",
     },
     {
         session: "Session 2",
-        title: "Research Objectives and Critical Literature Review with AI-assisted analysis",
+        title: "AI-Assisted Literature Review and Research Objective Setting",
     },
     {
         session: "Session 3",
-        title: "Methodology, Algorithms, and Optimization Strategies using AI-driven approaches",
+        title: "Exploring AI Tools for Research Methodology and Algorithm Selection",
     },
     {
         session: "Session 4",
-        title: "Experimental Design, Validation, and Research Credibility with AI-assisted evaluation",
+        title: "Applying AI in Experimental Design, Validation and Result Analysis",
     },
 ];
 

@@ -8,6 +8,10 @@ const RegistrationFees = () => {
 
     const plans = [
         {
+            ...workshop,
+            isFreeForWCE: false,
+        },
+        {
             ...poster,
             isFreeForWCE: true,
         },
@@ -15,11 +19,20 @@ const RegistrationFees = () => {
             ...ips,
             isFreeForWCE: true,
         },
-        {
-            ...workshop,
-            isFreeForWCE: false,
-        },
     ];
+
+    const renderFeatureText = (feat) => {
+        if (feat.startsWith("Includes:")) {
+            const rest = feat.slice("Includes:".length);
+            return (
+                <span>
+                    <strong className="font-bold text-gray-900">Includes:</strong>
+                    <span className="font-normal">{rest}</span>
+                </span>
+            );
+        }
+        return <span>{feat}</span>;
+    };
 
     return (
         <section id="registration-fees" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
@@ -62,8 +75,9 @@ const RegistrationFees = () => {
                                         <div className="text-xs text-gray-600 mt-1">
                                             Late Registration — <span className="font-semibold text-gray-900">{plan.lateFee}</span>
                                         </div>
-                                        <div className="text-xs font-semibold text-gray-800 mt-2 pt-2 border-t border-gray-200">
-                                            Includes: {plan.includes}
+                                        <div className="text-xs text-gray-800 mt-2 pt-2 border-t border-gray-200">
+                                            <div className="font-bold">Includes:</div>
+                                            <div className="font-normal mt-0.5">{plan.includes}</div>
                                         </div>
                                     </div>
                                 </div>
@@ -76,8 +90,9 @@ const RegistrationFees = () => {
                                     <div className="text-xs text-gray-600 mt-2">
                                         Late Registration — <span className="font-semibold text-gray-900">{plan.lateFee}</span>
                                     </div>
-                                    <div className="text-xs font-semibold text-gray-800 mt-2.5 pt-2 border-t border-gray-200">
-                                        Includes: {plan.includes}
+                                    <div className="text-xs text-gray-800 mt-2.5 pt-2 border-t border-gray-200">
+                                        <div className="font-bold">Includes:</div>
+                                        <div className="font-normal mt-0.5">{plan.includes}</div>
                                     </div>
                                 </div>
                             )}
@@ -86,7 +101,7 @@ const RegistrationFees = () => {
                                 {plan.features.map((feat, i) => (
                                     <li key={i} className="flex items-start gap-2.5">
                                         <FaCheck className="text-green-600 mt-1 flex-shrink-0" size={12} />
-                                        <span>{feat}</span>
+                                        {renderFeatureText(feat)}
                                     </li>
                                 ))}
                             </ul>

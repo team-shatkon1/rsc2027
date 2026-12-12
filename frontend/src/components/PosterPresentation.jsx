@@ -289,13 +289,13 @@ const PosterPresentation = () => {
                             <span className="text-blue-900">
                                 Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
                             </span>
-                            <span className="text-gray-800">
-                                Includes: {posterFees.includes}
-                            </span>
                             <span className="flex items-center gap-1.5 text-slate-800">
                                 <FaCheckCircle className="text-blue-600" /> College ID Verification
                             </span>
                         </div>
+                        <p className="text-xs sm:text-sm font-normal text-gray-800 text-center mt-1 mb-0">
+                            <strong className="font-bold">Includes:</strong> {posterFees.includes}
+                        </p>
                     </div>
 
                     {/* Step indicator */}
@@ -580,7 +580,10 @@ const PosterPresentation = () => {
                                             WCE Students: FREE Registration
                                         </span>
                                         <p className="text-[11px] text-emerald-700 m-0">
-                                            Free registration applies exclusively to Walchand College of Engineering students. Includes: {posterFees.includes}.
+                                            Free registration applies exclusively to Walchand College of Engineering students.
+                                        </p>
+                                        <p className="text-[11px] font-normal text-gray-800 mt-1 mb-0">
+                                            <strong className="font-bold">Includes:</strong> {posterFees.includes}
                                         </p>
                                     </div>
                                 ) : (
@@ -589,7 +592,10 @@ const PosterPresentation = () => {
                                             Students from Other Institutes: Regular {posterFees.regularFee} | Late {posterFees.lateFee} ({posterFees.feeBasis})
                                         </span>
                                         <p className="text-[11px] text-blue-700 m-0">
-                                            Applicable fee is per team for participants from non-WCE institutions. Includes: {posterFees.includes}.
+                                            Applicable fee is per team for participants from non-WCE institutions.
+                                        </p>
+                                        <p className="text-[11px] font-normal text-gray-800 mt-1 mb-0">
+                                            <strong className="font-bold">Includes:</strong> {posterFees.includes}
                                         </p>
                                     </div>
                                 )}

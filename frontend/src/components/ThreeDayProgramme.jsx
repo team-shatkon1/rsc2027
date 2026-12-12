@@ -1,10 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaChalkboardTeacher, FaUserGraduate, FaLightbulb } from "react-icons/fa";
-import { DAY1_WORKSHOP_SESSIONS, REGISTRATION_FEES, ABSTRACT_PUBLICATION_NOTICE } from "../constants";
+import { DAY1_WORKSHOP_SESSIONS, ABSTRACT_PUBLICATION_NOTICE } from "../constants";
 
 const ThreeDayProgramme = () => {
-    const workshopFees = REGISTRATION_FEES.workshop;
     return (
         <section id="programme" data-aos="fade-up" className="mx-auto px-6 sm:px-4 pt-24 mt-6 w-full lg:w-[85%]">
             <div className="text-center mb-12">
@@ -69,9 +68,6 @@ const ThreeDayProgramme = () => {
                                     Not just learning about research. Getting guidance on your own research.
                                 </p>
                             </div>
-                            <p className="text-xs text-gray-800 font-semibold mb-2">
-                                Fee: Early Bird {workshopFees.earlyBirdFee} | Late {workshopFees.lateFee} — Includes: {workshopFees.includes}
-                            </p>
                             <p className="text-xs font-bold text-gray-900 m-0">
                                 {ABSTRACT_PUBLICATION_NOTICE}
                             </p>

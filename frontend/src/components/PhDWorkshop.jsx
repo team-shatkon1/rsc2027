@@ -241,8 +241,8 @@ const PhDWorkshop = () => {
                                 30-Min Mentoring Included
                             </span>
                         </div>
-                        <p className="text-xs sm:text-sm font-semibold text-gray-800 text-center m-0">
-                            Includes: {workshopFees.includes}
+                        <p className="text-xs sm:text-sm font-normal text-gray-800 text-center m-0">
+                            <strong className="font-bold">Includes:</strong> {workshopFees.includes}
                         </p>
                     </div>
 
@@ -476,8 +476,8 @@ const PhDWorkshop = () => {
                                             Late: {workshopFees.lateFee}
                                         </span>
                                     </div>
-                                    <p className="text-[11px] font-semibold text-gray-700 mt-1 mb-0 text-center">
-                                        Includes: {workshopFees.includes}
+                                    <p className="text-[11px] font-normal text-gray-700 mt-1 mb-0 text-center">
+                                        <strong className="font-bold">Includes:</strong> {workshopFees.includes}
                                     </p>
                                     <p className="text-[11px] text-gray-500 mt-1 text-center">
                                         Scan using Google Pay, PhonePe, Paytm, or any UPI App.

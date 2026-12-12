@@ -10,10 +10,9 @@ import {
     FaCheckCircle,
     FaArrowLeft,
 } from "react-icons/fa";
-import { DAY1_WORKSHOP_SESSIONS, REGISTRATION_FEES, ABSTRACT_PUBLICATION_NOTICE } from "../constants";
+import { DAY1_WORKSHOP_SESSIONS, ABSTRACT_PUBLICATION_NOTICE } from "../constants";
 
 const PhDWorkshopDetails = () => {
-    const workshopFees = REGISTRATION_FEES.workshop;
     const keyAreas = [
         {
             num: "01",
@@ -111,10 +110,7 @@ const PhDWorkshopDetails = () => {
                 <p className="text-base text-gray-700 leading-relaxed mb-4 text-justify sm:text-left">
                     On the second workshop day (Day 2), the <strong>final two sessions</strong> are dedicated to <strong>one-to-one guidance</strong> tailored to participants&apos; research domains, such as High Performance Computing (HPC), Computer Vision (CV), Data Science (DS), and allied computing areas.
                 </p>
-                <div className="pt-4 border-t border-gray-200 space-y-2">
-                    <p className="text-sm font-semibold text-gray-900 m-0">
-                        Registration Fee: Early Bird {workshopFees.earlyBirdFee} | Late Registration {workshopFees.lateFee} — Includes: {workshopFees.includes}
-                    </p>
+                <div className="pt-4 border-t border-gray-200">
                     <p className="text-sm font-bold text-gray-900 m-0">
                         {ABSTRACT_PUBLICATION_NOTICE}
                     </p>
